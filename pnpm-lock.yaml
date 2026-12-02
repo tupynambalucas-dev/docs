@@ -258,7 +258,7 @@ catalogs:
   plugins-stack:
     '@tupynambalucas-dev/agent-mesh':
       specifier: github:tupynambalucas-dev/agent-mesh
-      version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/99d45475c038eb9cde298879b7b601f48e1d9304
+      version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/e19c7a0d91f6907b65ae166bc9e7de584a2fd6ba
   shared-stack:
     dotenv:
       specifier: ^18.0.4
@@ -360,7 +360,7 @@ importers:
         version: 10.0.1(eslint@10.11.0(jiti@2.7.0)(supports-color@9.4.0))
       '@tupynambalucas-dev/agent-mesh':
         specifier: catalog:plugins-stack
-        version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/99d45475c038eb9cde298879b7b601f48e1d9304
+        version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/e19c7a0d91f6907b65ae166bc9e7de584a2fd6ba
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.5
@@ -3267,9 +3267,9 @@ packages:
   '@tailwindcss/postcss@4.3.3':
     resolution: {integrity: sha512-JTSZZGQi1AyKirbLN3azmjVzef92tcX7h+iSqPdaeStyFpGpDlKvvpxeOE8njhbUanbRwr3z8DyzhICWnMtQeg==}
 
-  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/99d45475c038eb9cde298879b7b601f48e1d9304':
-    resolution: {gitHosted: true, integrity: sha512-1aGEk8O4vNeJ9iHLjEDl+B+Rs+A9Dba44OXBaGW7DaI9LGzlfSj0BC/pazYcoIqW4CtxpFcIRoRiB5TNh/Cieg==, tarball: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/99d45475c038eb9cde298879b7b601f48e1d9304}
-    version: 1.2.0
+  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/e19c7a0d91f6907b65ae166bc9e7de584a2fd6ba':
+    resolution: {gitHosted: true, integrity: sha512-vrCLmSm5qWDL0FJcQS3ldd3L7WDu+oXqZzYxc80GGpSrxtaFLGBX1Pg8l1RvVDIDXcDXt+9FMA48J6iPaJ+zhA==, tarball: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/e19c7a0d91f6907b65ae166bc9e7de584a2fd6ba}
+    version: 1.4.0
 
   '@turbo/darwin-64@2.11.5':
     resolution: {integrity: sha512-KdY4y7BBjIisl+jAkb3FFaRjClGqHyaeHCcVcCT8LBzFFwUu6thgfxyRZAx0uL4KoxLmH+iOan8UhVf/aDDcaA==}
@@ -5558,8 +5558,8 @@ packages:
   http-parser-js@0.5.10:
     resolution: {integrity: sha512-Pysuw9XpUq5dVc/2SMHpuTY01RFl8fttgcyunjL7eEMhGM3cI4eOmiCycJDVCo/7O7ClfQD3SaI6ftDzqOXYMA==}
 
-  http-proxy-middleware@2.0.10:
-    resolution: {integrity: sha512-RKzRWNPxUZqbuk3BC5mGVJbBnWgr+diEnjJexIOytFbBzDy88Fbh/YvBr3DsNrl1jYAfjWfpATEv0NO35FDuPQ==}
+  http-proxy-middleware@2.0.12:
+    resolution: {integrity: sha512-XlshaD1JTph+1Itj2B+m+zrVaMKmdYkE+452U+scHCsQgL2eXpjGliTmHLZi8Ly5/w86IC9ZGrOYTuzTyUMxAg==}
     engines: {node: '>=12.0.0'}
     peerDependencies:
       '@types/express': ^4.17.13
@@ -11954,7 +11954,7 @@ snapshots:
       postcss: 8.5.30
       tailwindcss: 4.3.3
 
-  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/99d45475c038eb9cde298879b7b601f48e1d9304': {}
+  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/e19c7a0d91f6907b65ae166bc9e7de584a2fd6ba': {}
 
   '@turbo/darwin-64@2.11.5':
     optional: true
@@ -14615,7 +14615,7 @@ snapshots:
 
   http-parser-js@0.5.10: {}
 
-  http-proxy-middleware@2.0.10(@types/express@4.17.25)(debug@4.4.3(supports-color@9.4.0)):
+  http-proxy-middleware@2.0.12(@types/express@4.17.25)(debug@4.4.3(supports-color@9.4.0)):
     dependencies:
       '@types/http-proxy': 1.17.17
       http-proxy: 1.18.1(debug@4.4.3(supports-color@9.4.0))
@@ -17690,7 +17690,7 @@ snapshots:
       connect-history-api-fallback: 2.0.0
       express: 4.22.3(supports-color@9.4.0)
       graceful-fs: 4.2.11
-      http-proxy-middleware: 2.0.10(@types/express@4.17.25)(debug@4.4.3(supports-color@9.4.0))
+      http-proxy-middleware: 2.0.12(@types/express@4.17.25)(debug@4.4.3(supports-color@9.4.0))
       ipaddr.js: 2.5.0
       launch-editor: 2.14.2
       open: 10.2.0
