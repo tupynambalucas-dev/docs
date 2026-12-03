@@ -173,6 +173,9 @@ catalogs:
     kill-port:
       specifier: ^2.0.1
       version: 2.0.1
+    lefthook:
+      specifier: ^2.2.2
+      version: 2.2.4
     rimraf:
       specifier: ^6.1.3
       version: 6.1.3
@@ -258,7 +261,7 @@ catalogs:
   plugins-stack:
     '@tupynambalucas-dev/agent-mesh':
       specifier: github:tupynambalucas-dev/agent-mesh
-      version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/99d45475c038eb9cde298879b7b601f48e1d9304
+      version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/e19c7a0d91f6907b65ae166bc9e7de584a2fd6ba
   shared-stack:
     dotenv:
       specifier: ^18.0.4
@@ -360,7 +363,7 @@ importers:
         version: 10.0.1(eslint@10.11.0(jiti@2.7.0)(supports-color@9.4.0))
       '@tupynambalucas-dev/agent-mesh':
         specifier: catalog:plugins-stack
-        version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/99d45475c038eb9cde298879b7b601f48e1d9304
+        version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/e19c7a0d91f6907b65ae166bc9e7de584a2fd6ba
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.5
@@ -400,6 +403,9 @@ importers:
       kill-port:
         specifier: 'catalog:'
         version: 2.0.1
+      lefthook:
+        specifier: 'catalog:'
+        version: 2.2.4
       prettier:
         specifier: catalog:tooling-stack
         version: 3.9.9
@@ -3267,9 +3273,9 @@ packages:
   '@tailwindcss/postcss@4.3.3':
     resolution: {integrity: sha512-JTSZZGQi1AyKirbLN3azmjVzef92tcX7h+iSqPdaeStyFpGpDlKvvpxeOE8njhbUanbRwr3z8DyzhICWnMtQeg==}
 
-  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/99d45475c038eb9cde298879b7b601f48e1d9304':
-    resolution: {gitHosted: true, integrity: sha512-1aGEk8O4vNeJ9iHLjEDl+B+Rs+A9Dba44OXBaGW7DaI9LGzlfSj0BC/pazYcoIqW4CtxpFcIRoRiB5TNh/Cieg==, tarball: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/99d45475c038eb9cde298879b7b601f48e1d9304}
-    version: 1.2.0
+  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/e19c7a0d91f6907b65ae166bc9e7de584a2fd6ba':
+    resolution: {gitHosted: true, integrity: sha512-vrCLmSm5qWDL0FJcQS3ldd3L7WDu+oXqZzYxc80GGpSrxtaFLGBX1Pg8l1RvVDIDXcDXt+9FMA48J6iPaJ+zhA==, tarball: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/e19c7a0d91f6907b65ae166bc9e7de584a2fd6ba}
+    version: 1.4.0
 
   '@turbo/darwin-64@2.11.5':
     resolution: {integrity: sha512-KdY4y7BBjIisl+jAkb3FFaRjClGqHyaeHCcVcCT8LBzFFwUu6thgfxyRZAx0uL4KoxLmH+iOan8UhVf/aDDcaA==}
@@ -5926,6 +5932,65 @@ packages:
 
   layout-base@2.0.1:
     resolution: {integrity: sha512-dp3s92+uNI1hWIpPGH3jK2kxE2lMjdXdr+DH8ynZHpd6PUlH6x6cbuXnoMmiNumznqaNO31xu9e79F0uuZ0JFg==}
+
+  lefthook-android-arm64@2.2.4:
+    resolution: {integrity: sha512-bQX3VQiTVoWim+TkmpQVt0U9WvwrZ6UQfMnJZkWKLDafKaYus/jnFZteZUx56LqksA/iQy7qKlwq4/LjQ4MvGQ==}
+    cpu: [arm64]
+    os: [android]
+
+  lefthook-darwin-arm64@2.2.4:
+    resolution: {integrity: sha512-k3W3mwASV09oxJLD8eFAwuJMEDSZ7e9My1GH8WeM2nswqjy6jk+AdKPXEXo7QUGinQATk1vD9iatHNpVk7lbIA==}
+    cpu: [arm64]
+    os: [darwin]
+
+  lefthook-darwin-x64@2.2.4:
+    resolution: {integrity: sha512-hKJO7xIR7zsqz4XvUQhuNyGFuSIgMVqDzhebsWQSQOqRof9idXhonrIjVaPbSxBWs572RZaImxD+kLgB1DyCVg==}
+    cpu: [x64]
+    os: [darwin]
+
+  lefthook-freebsd-arm64@2.2.4:
+    resolution: {integrity: sha512-5d6uGGzdJ8QLjpIHgdqYthnuTfJqzVVh3JS7L47qP1L0pBdOMcjGTGftOBlSRoV7FnujB9V8uDBhID2SqbF1fg==}
+    cpu: [arm64]
+    os: [freebsd]
+
+  lefthook-freebsd-x64@2.2.4:
+    resolution: {integrity: sha512-7AXAYlU8GVHE4bvJMF5wUh2nEYnz97IM/+0YhZ3tT16VgxGGWrZ49IXRjoqcPp1bgYE/4gCXd8Homk7bwgIZug==}
+    cpu: [x64]
+    os: [freebsd]
+
+  lefthook-linux-arm64@2.2.4:
+    resolution: {integrity: sha512-0l0JX9UDXDXHtMPEUnzn+YfKFoZPG0oLmufG5VQNfjzlmJdB8Kd1qKDFusVyeS1LrLLr4ekGA5jyvfOqvas7kg==}
+    cpu: [arm64]
+    os: [linux]
+
+  lefthook-linux-x64@2.2.4:
+    resolution: {integrity: sha512-SgT8h7s8WUd9Hhl+vm6iLIyzsXue5OV4I72LGHFsnK7lY6wpRZyANx/6fwkjnGmWBtjX4XHCgGpZc9ULF+Jlvg==}
+    cpu: [x64]
+    os: [linux]
+
+  lefthook-openbsd-arm64@2.2.4:
+    resolution: {integrity: sha512-7tcyWm3ESOAPbhipMVsFqTOgtRdeRpEGJDhxWU6mXq4CfQ4JxF9v21CB1mcL0eFS9c6uZWu9b0aDW2VlcJHT6A==}
+    cpu: [arm64]
+    os: [openbsd]
+
+  lefthook-openbsd-x64@2.2.4:
+    resolution: {integrity: sha512-lpHAFPvXl86LfqEkdwrXBjkWGu2Gwhjyfuqw3uksGSYMhdNTxpKIN27GDArb/IoStq03AyBuOrCwuvItQQgbAg==}
+    cpu: [x64]
+    os: [openbsd]
+
+  lefthook-windows-arm64@2.2.4:
+    resolution: {integrity: sha512-Nl9QQL24G46Fjx7ioVbSmW3P8wfF1LsACaTZBvtJ6oMKQBMJ6ZHAdQUo3VvK1Aky6eQtXppdslLAj256A9DuMw==}
+    cpu: [arm64]
+    os: [win32]
+
+  lefthook-windows-x64@2.2.4:
+    resolution: {integrity: sha512-WItmEGBXj4jJc0LqVwbqIuQUxETu8I3Bu76emeJBr0mX9lcGhXNiWnbjIRmY2HHBbK1iyj/ncCIClVBeiSAnNQ==}
+    cpu: [x64]
+    os: [win32]
+
+  lefthook@2.2.4:
+    resolution: {integrity: sha512-Pjx/wovnnDq+v8UonkEhxpAeAlfHliPB5upPUi9YSP28lnd8VPtFRAMXsh1YgvRvOv6FIuKyzO9kOymdRNtORA==}
+    hasBin: true
 
   leven@3.1.0:
     resolution: {integrity: sha512-qsda+H8jTaUaN/x5vzW2rzc+8Rw4TAQ/4KjB46IwK5VH+IlVeeeje/EoZRpiXvIqjFgK84QffqPztGI3VBLG1A==}
@@ -11954,7 +12019,7 @@ snapshots:
       postcss: 8.5.30
       tailwindcss: 4.3.3
 
-  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/99d45475c038eb9cde298879b7b601f48e1d9304': {}
+  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/e19c7a0d91f6907b65ae166bc9e7de584a2fd6ba': {}
 
   '@turbo/darwin-64@2.11.5':
     optional: true
@@ -14908,6 +14973,53 @@ snapshots:
   layout-base@1.0.2: {}
 
   layout-base@2.0.1: {}
+
+  lefthook-android-arm64@2.2.4:
+    optional: true
+
+  lefthook-darwin-arm64@2.2.4:
+    optional: true
+
+  lefthook-darwin-x64@2.2.4:
+    optional: true
+
+  lefthook-freebsd-arm64@2.2.4:
+    optional: true
+
+  lefthook-freebsd-x64@2.2.4:
+    optional: true
+
+  lefthook-linux-arm64@2.2.4:
+    optional: true
+
+  lefthook-linux-x64@2.2.4:
+    optional: true
+
+  lefthook-openbsd-arm64@2.2.4:
+    optional: true
+
+  lefthook-openbsd-x64@2.2.4:
+    optional: true
+
+  lefthook-windows-arm64@2.2.4:
+    optional: true
+
+  lefthook-windows-x64@2.2.4:
+    optional: true
+
+  lefthook@2.2.4:
+    optionalDependencies:
+      lefthook-android-arm64: 2.2.4
+      lefthook-darwin-arm64: 2.2.4
+      lefthook-darwin-x64: 2.2.4
+      lefthook-freebsd-arm64: 2.2.4
+      lefthook-freebsd-x64: 2.2.4
+      lefthook-linux-arm64: 2.2.4
+      lefthook-linux-x64: 2.2.4
+      lefthook-openbsd-arm64: 2.2.4
+      lefthook-openbsd-x64: 2.2.4
+      lefthook-windows-arm64: 2.2.4
+      lefthook-windows-x64: 2.2.4
 
   leven@3.1.0: {}
 
