@@ -18,6 +18,7 @@
     }
   },
   "scripts": {
+    "prepare": "lefthook install",
     "// Portal Scripts": "----------------------------------------------------",
     "portal:dev": "pnpm --filter @tupynambalucas-dev/corporate-portal start",
     "portal:dev:pt": "pnpm --filter @tupynambalucas-dev/corporate-portal start:pt",
@@ -51,6 +52,7 @@
     "globals": "catalog:tooling-stack",
     "jiti": "catalog:tooling-stack",
     "kill-port": "catalog:",
+    "lefthook": "catalog:",
     "prettier": "catalog:tooling-stack",
     "rimraf": "catalog:",
     "tsx": "catalog:",
