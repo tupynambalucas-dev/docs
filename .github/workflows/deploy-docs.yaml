@@ -47,6 +47,8 @@ jobs:
           pnpm portal:generate:roadmap
 
       - name: Commit and Push Compiled Documents
+        env:
+          LEFTHOOK: '0'
         run: |
           git config --global user.name "tupynambalucas-ci-bot[bot]"
           git config --global user.email "5650100+tupynambalucas-ci-bot[bot]@users.noreply.github.com"
