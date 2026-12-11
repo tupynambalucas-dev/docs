@@ -1,0 +1,5 @@
+# Code Ownership for tupynambalucas-dev/docs
+* @tupynambalucas-dev/core-maintainers @tupynambalucas-dev/technical-writers
+
+# CI/CD and Configuration
+/.github/ @tupynambalucas-dev/core-maintainers @tupynambalucas-dev/lead-architects
