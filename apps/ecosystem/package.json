@@ -1,0 +1,69 @@
+{
+  "name": "@tupynambalucas-dev/ecosystem-portal",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Public ecosystem documentation portal for tupynambalucas-dev products and open-source packages.",
+  "scripts": {
+    "docusaurus": "docusaurus",
+    "start": "docusaurus start --host 0.0.0.0 --port 3003",
+    "start:pt": "docusaurus start --host 0.0.0.0 --port 3003 --locale pt-BR",
+    "build": "tsx scripts/docs-build.ts",
+    "clear": "docusaurus clear",
+    "serve": "docusaurus serve --port 3003",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "deploy": "wrangler deploy",
+    "deploy:dry-run": "wrangler deploy --dry-run",
+    "deploy:preview": "wrangler versions upload"
+  },
+  "dependencies": {
+    "@docusaurus/core": "catalog:docs-stack",
+    "@docusaurus/plugin-content-docs": "catalog:docs-stack",
+    "@docusaurus/plugin-content-pages": "catalog:docs-stack",
+    "@docusaurus/plugin-css-cascade-layers": "catalog:docs-stack",
+    "@docusaurus/plugin-debug": "catalog:docs-stack",
+    "@docusaurus/plugin-sitemap": "catalog:docs-stack",
+    "@docusaurus/plugin-svgr": "catalog:docs-stack",
+    "@docusaurus/theme-classic": "catalog:docs-stack",
+    "@docusaurus/theme-common": "catalog:docs-stack",
+    "@docusaurus/theme-live-codeblock": "catalog:docs-stack",
+    "@docusaurus/theme-mermaid": "catalog:docs-stack",
+    "@docusaurus/utils": "catalog:docs-stack",
+    "@mdx-js/react": "catalog:docs-stack",
+    "@tupynambalucas-dev/corporate-collections": "workspace:*",
+    "@tupynambalucas-dev/corporate-preset": "workspace:*",
+    "@tupynambalucas-dev/corporate-theme": "workspace:*",
+    "@tupynambalucas-dev/docs-config": "workspace:*",
+    "@tupynambalucas-dev/studio-assets": "workspace:*",
+    "clsx": "catalog:web-stack",
+    "dotenv": "catalog:shared-stack",
+    "react": "catalog:web-stack",
+    "react-dom": "catalog:web-stack"
+  },
+  "devDependencies": {
+    "@docusaurus/module-type-aliases": "catalog:docs-stack",
+    "@docusaurus/tsconfig": "catalog:docs-stack",
+    "@docusaurus/types": "catalog:docs-stack",
+    "@tailwindcss/postcss": "catalog:web-stack",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:web-stack",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
+  },
+  "browserslist": {
+    "production": [
+      ">0.5%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 3 chrome version",
+      "last 3 firefox version",
+      "last 5 safari version"
+    ]
+  },
+  "engines": {
+    "node": ">=20.0"
+  }
+}

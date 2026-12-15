@@ -14,6 +14,8 @@ export type CollectionMapping = {
 
 export type LocalesSyncOptions = {
   mappings: CollectionMapping[];
+  collectionsRoot?: string;
+  messagesCollection?: string;
 };
 
 function syncFilesOptimized(src: string, dest: string): void {
@@ -47,38 +49,99 @@ function syncFilesOptimized(src: string, dest: string): void {
   }
 }
 
+function resolvePluginI18nDest(
+  destI18nRoot: string,
+  locale: string,
+  mapping: CollectionMapping,
+): string {
+  const idSuffix = mapping.pluginId === "default" ? "" : `-${mapping.pluginId}`;
+  if (mapping.pluginType === "docs") {
+    return path.join(
+      destI18nRoot,
+      locale,
+      `docusaurus-plugin-content-docs${idSuffix}`,
+      "current",
+    );
+  }
+  return path.join(
+    destI18nRoot,
+    locale,
+    `docusaurus-plugin-content-blog${idSuffix}`,
+  );
+}
+
 export default function pluginLocalesSync(
   context: LoadContext,
-  _options: LocalesSyncOptions,
+  options: LocalesSyncOptions,
 ): Plugin {
   return {
     name: "docusaurus-plugin-locales-sync",
     loadContent() {
       const destI18nRoot = path.resolve(context.siteDir, "i18n");
+      const messagesCollection =
+        options.messagesCollection ?? "messages-portal";
 
-      const collectionsPkg =
-        require.resolve("@tupynambalucas-dev/corporate-collections/package.json");
-      const collectionsRoot = path.dirname(collectionsPkg);
+      let collectionsRoot = options.collectionsRoot;
+      if (collectionsRoot === undefined) {
+        try {
+          const collectionsPkg = require.resolve(
+            "@tupynambalucas-dev/corporate-collections/package.json",
+          );
+          collectionsRoot = path.dirname(collectionsPkg);
+        } catch {
+          return;
+        }
+      }
 
       const localesRoot = path.join(collectionsRoot, "locales");
       if (!fs.existsSync(localesRoot)) {
         return;
       }
 
-      // 1. Sync messages from messages-portal into pt-BR default translation
-      const messagesPortal = path.join(localesRoot, "messages-portal");
-      if (fs.existsSync(messagesPortal)) {
+      // 1. Sync base UI messages collection (e.g. messages-portal or messages-ecosystem)
+      const baseMessagesSrc = path.join(localesRoot, messagesCollection);
+      if (fs.existsSync(baseMessagesSrc)) {
         const ptBrDest = path.join(destI18nRoot, "pt-BR");
-        syncFilesOptimized(messagesPortal, ptBrDest);
+        syncFilesOptimized(baseMessagesSrc, ptBrDest);
       }
 
-      // 2. Sync any additional locale folders (e.g., locales/es-ES, locales/pt-BR)
+      // 2. Sync Crowdin-translated locale directories into Docusaurus v3 i18n paths
       const entries = fs.readdirSync(localesRoot, { withFileTypes: true });
       for (const entry of entries) {
-        if (entry.isDirectory() && entry.name !== "messages-portal") {
-          const localeSrcPath = path.join(localesRoot, entry.name);
-          const localeDestPath = path.join(destI18nRoot, entry.name);
-          syncFilesOptimized(localeSrcPath, localeDestPath);
+        if (!entry.isDirectory() || entry.name.startsWith("messages-")) {
+          continue;
+        }
+
+        const locale = entry.name;
+        const localeSrcRoot = path.join(localesRoot, locale);
+
+        // 2a. Localized UI messages (e.g. locales/pt-BR/messages-portal/*.json)
+        const localizedMessagesSrc = path.join(
+          localeSrcRoot,
+          messagesCollection,
+        );
+        if (fs.existsSync(localizedMessagesSrc)) {
+          syncFilesOptimized(
+            localizedMessagesSrc,
+            path.join(destI18nRoot, locale),
+          );
+        }
+
+        // 2b. Localized docs and blog collections mapped to exact Docusaurus v3 plugin dirs
+        for (const mapping of options.mappings) {
+          const mappedSrc = path.join(
+            localeSrcRoot,
+            mapping.collectionName,
+            mapping.contentName,
+          );
+          if (fs.existsSync(mappedSrc)) {
+            const mappedDest = resolvePluginI18nDest(
+              destI18nRoot,
+              locale,
+              mapping,
+            );
+            syncFilesOptimized(mappedSrc, mappedDest);
+          }
         }
       }
     },

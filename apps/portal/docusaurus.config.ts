@@ -5,7 +5,7 @@ import { createProjectVariablesParseFrontMatter } from "@tupynambalucas-dev/corp
 import path from "node:path";
 import fs from "node:fs";
 import { createRequire } from "node:module";
-import projectConfig from "@tupynambalucas-dev/shared-config/project.config";
+import projectConfig from "@tupynambalucas-dev/docs-config/project.config";
 
 import dotenv from "dotenv";
 dotenv.config();
@@ -74,7 +74,7 @@ const config: Config = {
   tagline: `Documentation for ${cleanConfig.PROJECT_DOMAIN}`,
   favicon: "brand/logos/logo-mark-blue.svg",
 
-  url: `https://${cleanConfig.PROJECT_DOMAIN}`,
+  url: cleanConfig.PROJECT_DOCS_URL,
   baseUrl: "/",
   trailingSlash: false,
 
@@ -198,7 +198,9 @@ const config: Config = {
     }),
   ],
 
-  themeConfig: getBaseThemeConfig(cleanConfig),
+  themeConfig: getBaseThemeConfig(cleanConfig, {
+    portalTitle: `${cleanConfig.PROJECT_NAME} Core Docs`,
+  }),
 };
 
 export default config;

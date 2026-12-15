@@ -1,0 +1,8 @@
+{
+  "label": "Communications",
+  "position": 2,
+  "link": {
+    "type": "doc",
+    "id": "workspaces/communications/overview"
+  }
+}

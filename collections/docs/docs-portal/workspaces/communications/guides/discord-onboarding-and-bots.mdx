@@ -1,0 +1,37 @@
+---
+title: Discord Onboarding and Modular Bots
+sidebar_label: Discord Onboarding & Bots
+sidebar_position: 4
+diataxis_type: how-to
+workspace: communications
+tags:
+  - discord
+  - onboarding
+  - security
+---
+
+The `tupynambalucas.dev` Discord server separates governance, operations, and community automation
+across three dedicated Discord applications.
+
+## Modular Bot Topology
+
+| Bot Application                | Scope                  | Primary Responsibility                                                               |
+| :----------------------------- | :--------------------- | :----------------------------------------------------------------------------------- |
+| `tupynambalucas-org-comms`     | Governance & Structure | Guild topology, RBAC categories, webhooks, and administrative automation             |
+| `tupynambalucas-org-ops`       | DevOps & Interactions  | Stateless HTTP Interactions (`/status`, `/drift`, `/pr`, `/deploy`, `/profile-quiz`) |
+| `tupynambalucas-org-community` | Community Lifecycle    | Member welcome/leave automation and community moderation workflows                   |
+
+## Native Community Onboarding and `/profile-quiz`
+
+New members joining the server complete Discord's native Community Onboarding flow before
+accessing public channels:
+
+1. **Zero-Privilege Profile Roles (`permissions: "0"`)**: Members can self-assign one or more
+   technical profile roles (`Dev Fullstack`, `Dev Backend`, `Dev Frontend`, `DevOps & Cloud`,
+   `AI & Agents`, `UI/UX Designer`, `QA & Security`, `Estudante / Aprendiz`,
+   `Open Source Contributor`).
+2. **Channel Packs**: Optional interest-based public channels (`#introductions`, `#study-lounge`,
+   `#general`).
+3. **Interactive `/profile-quiz`**: Any member can run `/profile-quiz` at any time via
+   `tupynambalucas-org-ops` to receive an ephemeral guided questionnaire and toggle profile roles
+   directly through Discord REST API without needing elevated server permissions.

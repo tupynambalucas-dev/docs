@@ -2,26 +2,29 @@ name: Deploy Documentation
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: write
   deployments: write
+  pull-requests: write
 
 concurrency:
-  group: 'pages'
-  cancel-in-progress: false
+  group: 'docs-workers-${{ github.ref }}'
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Generate CI Bot Token
+      - name: Generate Automation App Token
         id: app-token
         env:
-          APP_ID: ${{ secrets.CI_BOT_APP_ID || secrets.CI_APP_ID }}
-          APP_PRIVATE_KEY: ${{ secrets.CI_BOT_APP_PRIVATE_KEY || secrets.CI_APP_PRIVATE_KEY }}
+          APP_ID: ${{ secrets.AUTOMATION_APP_ID }}
+          APP_PRIVATE_KEY: ${{ secrets.AUTOMATION_APP_PRIVATE_KEY }}
         if: ${{ env.APP_ID != '' && env.APP_PRIVATE_KEY != '' }}
         uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1.12.0
         with:
@@ -39,19 +42,23 @@ jobs:
         with:
           node-version: 22
           frozen-lockfile: 'false'
-          filter: '@tupynambalucas-dev/corporate-portal...'
+
+      - name: Typecheck Workspaces
+        run: pnpm typecheck
 
       - name: Generate Global Documents
+        if: github.event_name != 'pull_request'
         run: |
           pnpm portal:generate:changelog
           pnpm portal:generate:roadmap
 
       - name: Commit and Push Compiled Documents
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           LEFTHOOK: '0'
         run: |
-          git config --global user.name "tupynambalucas-ci-bot[bot]"
-          git config --global user.email "5650100+tupynambalucas-ci-bot[bot]@users.noreply.github.com"
+          git config --global user.name "tupynambalucas-automation[bot]"
+          git config --global user.email "tupynambalucas-automation[bot]@users.noreply.github.com"
           git add CHANGELOG.md ROADMAP.md || true
           if git diff --staged --quiet; then
             echo "No changes to CHANGELOG.md or ROADMAP.md"
@@ -60,17 +67,48 @@ jobs:
             git push
           fi
 
-      - name: Build documentation
+      - name: Build Core Portal
         run: pnpm portal:build
         env:
           CLOUDFLARE_R2_ASSETS_PUBLIC_URL: ${{ secrets.CLOUDFLARE_R2_ASSETS_PUBLIC_URL }}
 
-      - name: Idempotent Deploy to Cloudflare Pages
-        uses: ./.github/actions/deploy-cloudflare-pages
+      - name: Build Ecosystem Portal
+        run: pnpm ecosystem:build
+        env:
+          CLOUDFLARE_R2_ASSETS_PUBLIC_URL: ${{ secrets.CLOUDFLARE_R2_ASSETS_PUBLIC_URL }}
+
+      - name: Upload PR Preview (Core Portal)
+        if: github.event_name == 'pull_request' && (secrets.CLOUDFLARE_DOCS_API_TOKEN != '' || secrets.CLOUDFLARE_API_TOKEN != '')
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
-          api_token: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN }}
-          account_id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          project_name: ${{ vars.CLOUDFLARE_PAGES_PROJECT_DOCS_NAME || 'docs' }}
-          directory: apps/portal/build
-          production_branch: main
-          custom_domain: 'docs.tupynambalucas.dev'
+          apiToken: ${{ secrets.CLOUDFLARE_DOCS_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: apps/portal
+          command: versions upload --preview-alias pr-${{ github.event.pull_request.number }}
+
+      - name: Upload PR Preview (Ecosystem Portal)
+        if: github.event_name == 'pull_request' && (secrets.CLOUDFLARE_DOCS_API_TOKEN != '' || secrets.CLOUDFLARE_API_TOKEN != '')
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_DOCS_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: apps/ecosystem
+          command: versions upload --preview-alias pr-${{ github.event.pull_request.number }}
+
+      - name: Deploy Production (Core Portal)
+        if: github.event_name != 'pull_request'
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_DOCS_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: apps/portal
+          command: deploy
+
+      - name: Deploy Production (Ecosystem Portal)
+        if: github.event_name != 'pull_request'
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_DOCS_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: apps/ecosystem
+          command: deploy

@@ -39,6 +39,8 @@ export default function monorepoPreset(
   const isProd = process.env.NODE_ENV === "production";
   const {
     debug,
+    collectionsRoot: customCollectionsRoot,
+    messagesCollection = "messages-portal",
     docs,
     blog,
     sitemap,
@@ -91,40 +93,21 @@ export default function monorepoPreset(
     plugins.push(makePluginConfig("@docusaurus/plugin-css-cascade-layers"));
   }
 
-  // Inject Domain Wrapper Instances
-  plugins.push(...createDocsInstances(opts));
-  plugins.push(...createBlogInstance(opts));
-  plugins.push(...createPagesInstance(opts));
+  const resolveCollectionsRoot = (): string | undefined => {
+    if (customCollectionsRoot !== undefined) {
+      return path.resolve(context.siteDir, customCollectionsRoot);
+    }
+    try {
+      const collectionsPkg = require.resolve(
+        "@tupynambalucas-dev/corporate-collections/package.json",
+      );
+      return path.dirname(collectionsPkg);
+    } catch {
+      return undefined;
+    }
+  };
 
-  if (debug === true || (debug === undefined && isProd === false)) {
-    plugins.push(require.resolve("@docusaurus/plugin-debug"));
-  }
-  if (gtag !== undefined) {
-    plugins.push(makePluginConfig("@docusaurus/plugin-google-gtag", gtag));
-  }
-  if (googleTagManager !== undefined) {
-    plugins.push(
-      makePluginConfig(
-        "@docusaurus/plugin-google-tag-manager",
-        googleTagManager,
-      ),
-    );
-  }
-  if (sitemap !== false && (isProd === true || debug === true)) {
-    plugins.push(makePluginConfig("@docusaurus/plugin-sitemap", sitemap));
-  }
-  if (svgr !== false) {
-    plugins.push(makePluginConfig("@docusaurus/plugin-svgr", svgr));
-  }
-
-  // Push local assets handler directly
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-explicit-any
-  plugins.push(pluginStudioAssets as any);
-
-  const collectionsPkg =
-    require.resolve("@tupynambalucas-dev/corporate-collections/package.json");
-  const collectionsRoot = path.dirname(collectionsPkg);
-
+  const collectionsRoot = resolveCollectionsRoot();
   const mappings: CollectionMapping[] = [];
 
   const processCollection = (
@@ -132,6 +115,12 @@ export default function monorepoPreset(
     pluginType: "docs" | "blog",
   ) => {
     if (typeof opt.collection === "string") {
+      if (collectionsRoot === undefined) {
+        throw new Error(
+          `Cannot resolve collection "${opt.collection}": provide "collectionsRoot" in preset options or install @tupynambalucas-dev/corporate-collections.`,
+        );
+      }
+
       let resolvedPath: string;
       let collectionName: string;
       let contentName: string;
@@ -175,8 +164,42 @@ export default function monorepoPreset(
     processCollection(blog as Record<string, unknown>, "blog");
   }
 
-  if (mappings.length > 0) {
-    const localesSyncOpts: LocalesSyncOptions = { mappings };
+  // Inject Domain Wrapper Instances after collection path resolution
+  plugins.push(...createDocsInstances(opts));
+  plugins.push(...createBlogInstance(opts));
+  plugins.push(...createPagesInstance(opts));
+
+  if (debug === true || (debug === undefined && isProd === false)) {
+    plugins.push(require.resolve("@docusaurus/plugin-debug"));
+  }
+  if (gtag !== undefined) {
+    plugins.push(makePluginConfig("@docusaurus/plugin-google-gtag", gtag));
+  }
+  if (googleTagManager !== undefined) {
+    plugins.push(
+      makePluginConfig(
+        "@docusaurus/plugin-google-tag-manager",
+        googleTagManager,
+      ),
+    );
+  }
+  if (sitemap !== false && (isProd === true || debug === true)) {
+    plugins.push(makePluginConfig("@docusaurus/plugin-sitemap", sitemap));
+  }
+  if (svgr !== false) {
+    plugins.push(makePluginConfig("@docusaurus/plugin-svgr", svgr));
+  }
+
+  // Push local assets handler directly
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-explicit-any
+  plugins.push(pluginStudioAssets as any);
+
+  if (mappings.length > 0 && collectionsRoot !== undefined) {
+    const localesSyncOpts: LocalesSyncOptions = {
+      mappings,
+      collectionsRoot,
+      messagesCollection,
+    };
     plugins.push([pluginLocalesSync, localesSyncOpts] as PluginConfig);
   }
 

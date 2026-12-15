@@ -14,6 +14,8 @@ export type MonorepoContentOptions<T> = T & { collection?: string };
 
 export type MonorepoPresetOptions = {
   debug?: boolean;
+  collectionsRoot?: string;
+  messagesCollection?: string;
   docs?:
     | false
     | MonorepoContentOptions<DocsPluginOptions>

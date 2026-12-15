@@ -19,7 +19,7 @@ This workspace acts purely as a presentation and compilation engine. All raw doc
 This workspace utilizes the `remark-project-variables` plugin (injected by `@tupynambalucas-dev/corporate-preset`) to avoid hardcoded brand names.
 
 - Authors MUST use agnostic tokens like `tupynambalucas.dev` and `Tupynambalucas` in all `.mdx` files.
-- The plugin intercepts the AST during compilation and resolves tokens against `@tupynambalucas-dev/shared-config/project.config.json`.
+- The plugin intercepts the AST during compilation and resolves tokens against `@tupynambalucas-dev/docs-config/project.config`.
 - This preserves content portability across environments and repositories.
 
 ---

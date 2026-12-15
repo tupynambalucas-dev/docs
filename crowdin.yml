@@ -13,3 +13,6 @@ files:
   - source: /collections/locales/messages-portal/**/*.json
     translation: /collections/locales/%locale%/messages-portal/**/%original_file_name%
     type: chrome
+  - source: /collections/locales/messages-ecosystem/**/*.json
+    translation: /collections/locales/%locale%/messages-ecosystem/**/%original_file_name%
+    type: chrome

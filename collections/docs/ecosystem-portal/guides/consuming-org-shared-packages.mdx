@@ -1,0 +1,42 @@
+---
+title: Consuming Organization Shared Packages
+sidebar_label: Consuming Shared Packages
+sidebar_position: 1
+diataxis_type: how-to
+tags:
+  - pnpm
+  - github-packages
+  - monorepo
+---
+
+All ecosystem repositories consume shared organization libraries via GitHub Packages
+(`https://npm.pkg.github.com`) and strict `pnpm-workspace.yaml` catalogs.
+
+## 1. Configure `.npmrc`
+
+Add the scoped registry mapping to your repository root `.npmrc`:
+
+```ini
+@tupynambalucas-dev:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+## 2. Declare Catalog Dependencies
+
+Register shared packages in `pnpm-workspace.yaml`:
+
+```yaml
+catalogs:
+  org-stack:
+    "@tupynambalucas-dev/shared-core": "^0.1.0"
+    "@tupynambalucas-dev/shared-config": "^0.1.0"
+```
+
+## 3. Import Subpaths Strictly
+
+Prefer domain-segregated subpath imports so bundlers tree-shake unused modules cleanly:
+
+```ts
+import { verifyHmacSha256 } from "@tupynambalucas-dev/shared-core/crypto";
+import { HealthCheckResponseSchema } from "@tupynambalucas-dev/shared-core/schemas";
+```

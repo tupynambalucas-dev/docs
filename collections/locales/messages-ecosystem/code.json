@@ -1,0 +1,17 @@
+{
+  "ecosystem.hero.badge": {
+    "message": "tupynambalucas.dev Ecosystem"
+  },
+  "ecosystem.hero.title": {
+    "message": "Public Ecosystem Documentation"
+  },
+  "ecosystem.hero.description": {
+    "message": "Product documentation, domain taxonomy, and package integration guides for public solutions across commercial, internal, and open-source domains."
+  },
+  "ecosystem.button.docs": {
+    "message": "Browse Ecosystem Docs"
+  },
+  "ecosystem.button.core": {
+    "message": "Core Platform Docs"
+  }
+}
