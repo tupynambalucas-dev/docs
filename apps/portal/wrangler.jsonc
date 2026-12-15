@@ -11,13 +11,11 @@
   },
   "routes": [
     {
-      "pattern": "docs.tupynambalucas.dev",
-      "custom_domain": true
-    },
-    {
       "pattern": "docs-core.tupynambalucas.dev",
       "custom_domain": true
     }
+    // Cutover (Acao Manual 1): add { "pattern": "docs.tupynambalucas.dev", "custom_domain": true }
+    // right after detaching docs.tupynambalucas.dev from the legacy Pages project.
   ],
   "observability": {
     "enabled": true
