@@ -1,0 +1,19 @@
+---
+title: Ecosystem Projects Overview
+sidebar_label: Overview
+sidebar_position: 1
+diataxis_type: overview
+tags:
+  - ecosystem
+  - projects
+---
+
+The `tupynambalucas-dev/ecosystem` sub-meta-repository orchestrates the organization's product
+portfolio across four business domains (`commercial/`, `internal/`, `oss/`, and `clients/`).
+
+| Project        | Domain Bucket           | Type                      | Visibility & Docs Boundary                                                                      |
+| :------------- | :---------------------- | :------------------------ | :---------------------------------------------------------------------------------------------- |
+| `ecosystem`    | Root Sub-Meta-Repo      | Portfolio Orchestrator    | Public index on `docs-ecosystem.tupynambalucas.dev`                                             |
+| `omnichannel`  | `ecosystem/commercial/` | Commercial SaaS Monorepo  | Public product overview here; confidential SaaS internals isolated per-project under Zero Trust |
+| `elo-organico` | `ecosystem/commercial/` | Commercial Community SaaS | Public product overview here; private tenant/ops runbooks isolated per-project                  |
+| `tessel`       | `ecosystem/internal/`   | Internal Spatial Engine   | Public architecture overview here; proprietary simulation internals isolated per-project        |

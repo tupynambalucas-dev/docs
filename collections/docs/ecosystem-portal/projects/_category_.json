@@ -1,0 +1,9 @@
+{
+  "label": "Ecosystem Projects",
+  "key": "ecosystem-projects-root",
+  "position": 2,
+  "link": {
+    "type": "doc",
+    "id": "projects/overview"
+  }
+}

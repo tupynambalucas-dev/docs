@@ -1,0 +1,23 @@
+---
+title: Organization Governance (.github and .github-private)
+sidebar_label: .github & .github-private
+sidebar_position: 2
+diataxis_type: reference
+tags:
+  - org-core
+  - governance
+  - github-actions
+---
+
+The `.github` and `.github-private` repositories establish organization-wide GitHub defaults,
+reusable CI/CD pipelines, and community health files.
+
+## Separation of Public vs. Internal Governance
+
+- **`tupynambalucas-dev/.github` (Public)**:
+  - Organization public profile (`profile/README.md`).
+  - Default community health files (`CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`).
+  - Reusable workflows (`reusable-release-please.yml`, security scanners) and starter workflow templates.
+- **`tupynambalucas-dev/.github-private` (Private)**:
+  - Member-only organization profile and internal engineering runbooks.
+  - Private security policies and enterprise AI configuration defaults.

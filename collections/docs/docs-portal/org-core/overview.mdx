@@ -1,0 +1,37 @@
+---
+title: Org-Core Repositories Overview
+sidebar_label: Overview
+sidebar_position: 1
+diataxis_type: explanation
+tags:
+  - org-core
+  - architecture
+  - mani
+---
+
+The **Org-Core** layer consists of the Tier 1 sovereign repositories mounted directly at the root
+of `tupynambalucas-dev/org`. Every commercial, internal, and open-source product in `ecosystem/`
+depends on this foundation for governance, cryptographic identity, AI automation, shared runtime
+libraries, and technical documentation.
+
+## Why Separate Org-Core from Ecosystem
+
+1. **Blast Radius Isolation**: Changes to organizational governance (`.github`), AI agent plugins
+   (`agent-mesh`), or machine identities (`foundation`) follow strict 7-Gate PR verification without
+   coupling release cadences to commercial product sprints.
+2. **Universal Reuse**: Shared primitives (`@tupynambalucas-dev/shared-core`, `shared-config`,
+   `corporate-preset`, `agent-mesh`) are authored once in Org-Core and published to GitHub Packages.
+3. **Clear Documentation Boundary**: Org-Core architecture is published on
+   `docs.tupynambalucas.dev` / `docs-core.tupynambalucas.dev`, while public product documentation
+   lives on `docs-ecosystem.tupynambalucas.dev`.
+
+## Tier 1 Repository Map
+
+| Repository                                       | Type             | Primary Purpose                                                                                                                   |
+| :----------------------------------------------- | :--------------- | :-------------------------------------------------------------------------------------------------------------------------------- |
+| `tupynambalucas-dev/org`                         | Meta-Repository  | Workspace orchestration (`mani.yaml`), multi-root IDE binding, and organization-wide Diataxis references                          |
+| `tupynambalucas-dev/.github` & `.github-private` | Governance Repos | Public and member-only org profiles, community health files, reusable workflows, and starter templates                            |
+| `tupynambalucas-dev/agent-mesh`                  | Monorepo         | Enterprise AI agent mesh: domain plugins, atomic skills, conditional rules, and 9 MCP servers                                     |
+| `tupynambalucas-dev/foundation`                  | Monorepo         | Machine identities (`github`, `gcloud`, `discord`, `meta`), Identity Portal SSG, Go Token Broker, WSL2 distros, and CLI toolchain |
+| `tupynambalucas-dev/platform`                    | Monorepo         | Universal Generic Kernel (`shared/*`), Edge Communications (`notify`, `discord`, `meta`), Cortex AI, Studio assets, and K8s       |
+| `tupynambalucas-dev/docs`                        | Monorepo         | Multi-portal Docusaurus v3 hub (`apps/portal`, `apps/ecosystem`), publishable theme/preset, and Crowdin i18n                      |

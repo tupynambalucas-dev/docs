@@ -1,0 +1,24 @@
+---
+title: Master Meta-Repository (org)
+sidebar_label: org (Meta-Repository)
+sidebar_position: 1
+diataxis_type: reference
+tags:
+  - org-core
+  - mani
+---
+
+`tupynambalucas-dev/org` is the top-level organizational meta-repository mounted at `projects/org/`.
+It does not host application runtime code; instead, it coordinates every sovereign Git repository
+in the organization without legacy Git submodules.
+
+## Core Responsibilities
+
+- **Multi-Repository Sync (`mani.yaml`)**: Synchronizes `core`, `ecosystem`, and `user` tiers with
+  tag-filtered batch tasks (`mani sync --tags core`, `mani run overview`, `mani run status`).
+- **Unified IDE Workspace (`tupynambalucas-dev.code-workspace`)**: Binds all repositories into a
+  single multi-root workspace with shared formatting and search indexing.
+- **Hot-Reload AI Plugin Binding (`.agents/plugins.json`)**: Mounts `agent-mesh/plugins/packages`
+  directly via relative paths so every nested repository shares live agent skills and MCP servers.
+- **Organization References (`references/`)**: Hosts cross-repo Diataxis governance standards
+  (such as the enterprise token prefix taxonomy: `ci-`, `ops-`, `app-`, `bot-`, `sys-`, `audit-`).

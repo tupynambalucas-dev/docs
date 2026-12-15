@@ -1,0 +1,27 @@
+---
+title: Technical Documentation Hub (docs)
+sidebar_label: docs
+sidebar_position: 6
+diataxis_type: reference
+tags:
+  - org-core
+  - docusaurus
+  - cloudflare-workers
+---
+
+`tupynambalucas-dev/docs` is the sovereign Docusaurus v3 monorepo serving both public documentation
+portals via Cloudflare Workers Static Assets and publishing reusable documentation packages for
+isolated private repositories.
+
+## Workspace Layout
+
+- **`apps/portal`**: Core Platform & Org-Core Portal (`tupynambalucas-docs` ->
+  `docs.tupynambalucas.dev` and `docs-core.tupynambalucas.dev`).
+- **`apps/ecosystem`**: Public Ecosystem Portal (`tupynambalucas-docs-ecosystem` ->
+  `docs-ecosystem.tupynambalucas.dev`).
+- **`packages/preset`, `packages/theme`, `packages/studio-assets`**: Publishable GitHub Packages
+  carrying the brand palette from `platform/hub/studio/assets`, multi-instance plugin wrapper,
+  and Docusaurus v3 `locales-sync` engine.
+- **`collections/`**: Centralized MDX v3 source collections (`docs-portal`, `community-portal`,
+  `ecosystem-portal`, `portal-blog`) synchronized with Crowdin via `crowdin.yml`.
+- **`config/`**: Internal docs configuration package (`@tupynambalucas-dev/docs-config`).

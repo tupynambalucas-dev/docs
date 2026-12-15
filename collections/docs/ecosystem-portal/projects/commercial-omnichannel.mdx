@@ -1,0 +1,24 @@
+---
+title: Omnichannel SaaS Platform (commercial/omnichannel)
+sidebar_label: Omnichannel (Commercial)
+sidebar_position: 3
+diataxis_type: explanation
+tags:
+  - ecosystem
+  - commercial
+  - omnichannel
+---
+
+`omnichannel` (`ecosystem/commercial/omnichannel`) is a commercial multi-tenant SaaS communication
+and inbox platform built as a DDD Bounded Context monorepo.
+
+## Architectural Separation from Org-Core
+
+- **Tenant 1:1 Messaging**: Unlike `platform/communications/meta` (which handles organization-level
+  outbound HSM alerts and editorial publishing for `tupynambalucas.dev`), `omnichannel` manages
+  persistent multi-tenant customer conversations, CRM routing, and webhook state per tenant.
+- **Shared Primitives**: Consumes `@tupynambalucas-dev/shared-core` and
+  `@tupynambalucas-dev/shared-config` via GitHub Packages.
+- **Confidentiality Boundary**: Detailed tenant schemas, billing logic, and private commercial
+  runbooks are maintained exclusively inside the `omnichannel` repository and delivered via its
+  dedicated Zero Trust documentation Worker (`docs-omnichannel.tupynambalucas.dev`).

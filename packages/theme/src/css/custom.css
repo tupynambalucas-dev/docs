@@ -2,7 +2,8 @@
 @import '@tupynambalucas-dev/studio-assets/tokens.css' layer(theme);
 @import 'tailwindcss/utilities' layer(utilities);
 
-@source "../../../services/docusaurus/**/*.{md,mdx}";
+@source "../../../apps/**/*.{js,jsx,ts,tsx,md,mdx}";
+@source "../../../collections/**/*.{md,mdx}";
 @source "../../theme/**/*.{js,jsx,ts,tsx,md,mdx}";
 
 /**
