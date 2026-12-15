@@ -1,0 +1,28 @@
+---
+title: Core Domain Platform (platform)
+sidebar_label: platform
+sidebar_position: 5
+diataxis_type: reference
+tags:
+  - org-core
+  - platform
+  - monorepo
+---
+
+`tupynambalucas-dev/platform` is the core engineering monorepo hosting universal libraries, edge
+communication services, AI infrastructure, brand studio assets, and Kubernetes workloads.
+
+## Bounded Contexts
+
+- **`shared/`**: Publishable Generic Kernel packages (`@tupynambalucas-dev/shared-core` and
+  `@tupynambalucas-dev/shared-config`) consumed across the entire organization via GitHub Packages.
+- **`communications/`**: Edge Workers for `notify.tupynambalucas.dev`,
+  `discord.tupynambalucas.dev`, and `meta.tupynambalucas.dev`, sharing ISP subpath contracts from
+  `communications/core`.
+- **`corporate/`**: Corporate web application (`corporate/services/web`), Fastify API
+  (`corporate/services/api`), and domain core (`corporate/packages/core`).
+- **`hub/cortex/`**: AI gateway, vector memory, and MCP guardrails.
+- **`hub/studio/`**: Canonical brand color palette (`#4C4D9A`, `#2E55A3`, `#AA77A7`), design tokens,
+  and asset storage.
+- **`k8s/` & `renderer/` & `tools/`**: Kubernetes manifests, Zig profile stats renderer, and
+  provisioning CLIs.

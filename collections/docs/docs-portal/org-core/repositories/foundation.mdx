@@ -1,0 +1,24 @@
+---
+title: Sovereign Foundation (foundation)
+sidebar_label: foundation
+sidebar_position: 4
+diataxis_type: reference
+tags:
+  - org-core
+  - foundation
+  - identity
+---
+
+`tupynambalucas-dev/foundation` provides the cryptographic, workstation, and machine-identity
+bedrock of the organization.
+
+## Bounded Contexts
+
+- **`identity/apps/`**: Declarative 3-file SSOT manifests for all machine identities across
+  `github/` (`org-manager`, `org-automation`, `org-guardian`, `developer-tools`), `gcloud/`,
+  `discord/` (`org-comms`, `org-ops`, `org-community`), and `meta/` (`org-meta`).
+- **`identity/portal/`**: Cloudflare Workers SSG Portal (`identity-portal.tupynambalucas.dev`) and
+  API running `PrGateEvaluatorWorkflow` (7-Gate autonomous PR approval) and live drift detection.
+- **`identity/broker/`**: Go Security Token Service (STS) issuing short-lived GitHub App tokens.
+- **`tools/`**: Cross-platform developer toolchain and GitHub CLI extensions (`gh tl verify`).
+- **`distributions/` & `virtualization/`**: Custom WSL2 distributions and host virtualization specs.

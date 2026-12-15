@@ -1,0 +1,23 @@
+---
+title: Ecosystem Sub-Meta-Repository (ecosystem)
+sidebar_label: ecosystem (Sub-Meta-Repo)
+sidebar_position: 2
+diataxis_type: reference
+tags:
+  - ecosystem
+  - mani
+---
+
+`tupynambalucas-dev/ecosystem` is the Tier 2 sub-meta-repository mounted at `org/ecosystem/`.
+It groups independent product monorepos by business domain without coupling them to Tier 1
+`org-core` infrastructure repositories.
+
+## Directory Contract
+
+- `commercial/`: Monetized multi-tenant SaaS products (`omnichannel`, `elo-organico`).
+- `internal/`: Internal engineering platforms, R&D prototypes, and proprietary engines (`tessel`).
+- `oss/`: Public open-source packages licensed under Apache-2.0.
+- `clients/`: Dedicated B2B client engagements (always private and isolated).
+
+Every nested repository inherits AI agent plugins from `../../agent-mesh/plugins/packages` in
+local workspace mode and from `@tupynambalucas-dev/agent-mesh` in standalone CI checkouts.

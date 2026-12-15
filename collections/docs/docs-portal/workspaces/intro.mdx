@@ -1,83 +1,68 @@
 ---
-slug: /
+slug: /workspaces
 title: Workspaces Introduction
 sidebar_label: Introduction
 sidebar_position: 1
 diataxis_type: overview
-workspace: intro.mdx
+workspace: intro
 tags:
-  - intro.mdx
+  - workspaces
+  - bounded-contexts
 ---
 
 import DocCardList from "@theme/DocCardList";
 
 # Workspaces Documentation Hub
 
-Welcome to the **%PROJECT_DOMAIN% Workspaces Documentation Hub**. This section provides dedicated deep-dives into the architecture, design, and internal engineering of each Bounded Context within the monorepo.
+Welcome to the **%PROJECT_DOMAIN% Workspaces Documentation Hub**. This section documents the
+Bounded Contexts and internal packages inside `platform`, `foundation`, and `docs`.
 
-For high-level project architectural decisions and global principles, please refer to the [Architecture Handbook](/docs/explanation/architecture-overview).
-
----
-
-## Explore Workspaces
-
-Select a workspace below to read its technical documentation and overview:
+For repository-level ownership across Tier 1 (`org-core`), see
+[Org-Core Repositories](/docs/org-core/overview).
 
 <DocCardList
   items={[
     {
       type: "link",
-      href: "/workspaces/hub",
-      label: "Hub Workspace",
-      description: "Personal web portal, blog engine, and services catalog.",
+      href: "/docs/workspaces/communications/overview",
+      label: "Communications Workspace",
+      description:
+        "Cloudflare Edge Workers for notifications, Discord interactions, and Meta Cloud API.",
     },
     {
       type: "link",
-      href: "/workspaces/cortex",
+      href: "/docs/workspaces/shared/overview",
+      label: "Shared Kernel Workspace",
+      description:
+        "Publishable @tupynambalucas-dev/shared-core and @tupynambalucas-dev/shared-config packages.",
+    },
+    {
+      type: "link",
+      href: "/docs/workspaces/foundation/overview",
+      label: "Foundation & Identity",
+      description:
+        "Multi-provider app manifests, Identity Portal SSG, and Go Token Broker.",
+    },
+    {
+      type: "link",
+      href: "/docs/workspaces/cortex/overview",
       label: "Cortex Workspace",
       description:
-        "Unified AI processing hub: gateway, memory, MCP, and agents.",
+        "Unified AI processing hub: gateway, memory, guardrails, and agents.",
     },
     {
       type: "link",
-      href: "/workspaces/renderer",
-      label: "Renderer Workspace",
-      description:
-        "Dynamic asset generator and extensible document compilation engine.",
-    },
-    {
-      type: "link",
-      href: "/workspaces/studio",
+      href: "/docs/workspaces/studio/overview",
       label: "Studio Workspace",
       description:
-        "Visual identity, design tokens, and self-hosted Penpot design system.",
+        "Canonical brand palette, design tokens, and visual asset system.",
     },
     {
       type: "link",
-      href: "/workspaces/tools",
-      label: "Tools Workspace",
+      href: "/docs/workspaces/platform/overview",
+      label: "Platform Infrastructure",
       description:
-        "Isolated Git version control and GitHub CLI automation environments.",
-    },
-    {
-      type: "link",
-      href: "/workspaces/platform",
-      label: "Platform Workspace",
-      description:
-        "OpenTelemetry monitoring collector and Turborepo caching services.",
-    },
-    {
-      type: "link",
-      href: "/workspaces/knowledge-base",
-      label: "Knowledge Base Workspace",
-      description:
-        "Developer portal and Docusaurus architectural knowledge base.",
-    },
-    {
-      type: "link",
-      href: "/workspaces/shared",
-      label: "Shared Workspace",
-      description: "Global configuration parity and monorepo-wide helpers.",
+        "Kubernetes manifests, observability collectors, and Turborepo orchestration.",
     },
   ]}
 />

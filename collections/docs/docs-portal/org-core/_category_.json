@@ -1,0 +1,9 @@
+{
+  "label": "Org-Core Repositories",
+  "key": "org-core-root",
+  "position": 1.5,
+  "link": {
+    "type": "doc",
+    "id": "org-core/overview"
+  }
+}

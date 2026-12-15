@@ -87,8 +87,8 @@ export function getBaseThemeConfig(
               to: "/docs/explanation/domain-taxonomy",
             },
             {
-              label: "Public Catalog",
-              to: "/docs/reference/public-catalog",
+              label: "Projects Catalog",
+              to: "/docs/projects/overview",
             },
             {
               label: "Consuming Shared Packages",
@@ -107,27 +107,32 @@ export function getBaseThemeConfig(
               label: "Identity Portal",
               href: "https://identity-portal.tupynambalucas.dev",
             },
+            {
+              label: "GitHub Organization",
+              href: `https://github.com/${projectConfig.GITHUB_ORG}`,
+              className: "footer-social-link icon-github",
+            },
           ],
         },
       ]
     : [
         {
-          title: "Documentation",
+          title: "Core Organization",
           items: [
             {
               label: "Introduction",
               to: "/docs/intro",
             },
             {
-              label: "Architecture",
+              label: "Org-Core Repositories",
+              to: "/docs/org-core/overview",
+            },
+            {
+              label: "Architecture Overview",
               to: "/docs/explanation/architecture-overview",
             },
             {
-              label: "Style Guide",
-              to: "/docs/reference/styleguide",
-            },
-            {
-              label: "Zero Trust Docs Guide",
+              label: "Zero Trust Private Docs",
               to: "/docs/guides/per-project-zero-trust-docs",
             },
           ],
@@ -154,7 +159,7 @@ export function getBaseThemeConfig(
           ],
         },
         {
-          title: "Governance",
+          title: "Governance & Community",
           items: [
             {
               label: "Principles (DDD / SSOT)",
@@ -167,6 +172,11 @@ export function getBaseThemeConfig(
             {
               label: "Support & Community",
               to: "/community/support",
+            },
+            {
+              label: "GitHub Organization",
+              href: `https://github.com/${projectConfig.GITHUB_ORG}`,
+              className: "footer-social-link icon-github",
             },
           ],
         },

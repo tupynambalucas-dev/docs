@@ -1,0 +1,27 @@
+---
+title: Enterprise AI Agent Mesh (agent-mesh)
+sidebar_label: agent-mesh
+sidebar_position: 3
+diataxis_type: reference
+tags:
+  - org-core
+  - ai
+  - mcp
+  - plugins
+---
+
+`tupynambalucas-dev/agent-mesh` is the sovereign monorepo powering autonomous engineering workflows
+across Antigravity and Claude Code harnesses.
+
+## Workspace Layout
+
+- **`plugins/packages/`**: Domain-segregated agent plugins (`atelier`, `cloudflare`,
+  `communications`, `discord`, `docusaurus`, `github-actions`, `github-flow`, `github-org`,
+  `github-releases`, `github-repo`, `gwork`, `identity`, `meta`, `profile`, `research`, `secrets`,
+  `web`), each delivering atomic `SKILL.md` modules and conditional `rules/<plugin>.md` triggers.
+- **`mcp/core/`**: Shared MCP transport, guardrails, and schema primitives (`mcp-core-github`,
+  `mcp-core-communications`).
+- **`mcp/servers/`**: Self-contained MCP servers bundled to `dist/bin.cjs` (Cloudflare, Discord,
+  Communications, Meta, Firecrawl v2, GitHub Delivery/Governance, GWork, Infisical, Playwright).
+- **Token Budget Governance**: Enforces strict always-on context caps via `pnpm plugins:audit-tokens`
+  and `agy plugin validate --strict`.
