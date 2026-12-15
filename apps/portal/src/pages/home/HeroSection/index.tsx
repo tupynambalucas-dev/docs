@@ -4,7 +4,7 @@ import Translate from "@docusaurus/Translate";
 import Link from "@docusaurus/Link";
 import { Icon, faGithub } from "@tupynambalucas-dev/studio-assets/icons";
 import styles from "./styles.module.css";
-import projectConfig from "@tupynambalucas-dev/shared-config/project.config";
+import projectConfig from "@tupynambalucas-dev/docs-config/project.config";
 
 export default function HeroSection(): ReactNode {
   return (

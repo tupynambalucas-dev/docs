@@ -15,7 +15,7 @@
     "lint": "eslint ."
   },
   "devDependencies": {
-    "@tupynambalucas-dev/shared-config": "workspace:*",
+    "@tupynambalucas-dev/docs-config": "workspace:*",
     "prettier": "catalog:tooling-stack"
   },
   "license": "Apache-2.0"

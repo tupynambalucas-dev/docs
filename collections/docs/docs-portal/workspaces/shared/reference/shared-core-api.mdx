@@ -1,0 +1,42 @@
+---
+title: Shared Core API Reference
+sidebar_label: Shared Core API
+sidebar_position: 2
+diataxis_type: reference
+workspace: shared
+tags:
+  - shared
+  - typescript
+  - zod
+---
+
+`@tupynambalucas-dev/shared-core` exposes four Interface-Segregated subpath entry points designed
+for Cloudflare Workers and Node.js runtimes.
+
+## Subpath Exports
+
+### `@tupynambalucas-dev/shared-core/crypto`
+
+- `verifyHmacSha256(rawBody, signatureHeader, secret)`: Constant-time HMAC-SHA256 verification
+  backed by Web Crypto API (`crypto.subtle`), used by Meta webhook endpoints and signed payloads.
+- `timingSafeEqual(a, b)`: Constant-time comparison helper preventing timing side-channel leaks.
+
+### `@tupynambalucas-dev/shared-core/turnstile`
+
+- `verifyTurnstileToken(token, secretKey, remoteIp?)`: Server-side Cloudflare Turnstile siteverify
+  client returning structured success and error codes.
+
+### `@tupynambalucas-dev/shared-core/security`
+
+- `buildSecurityHeaders(options?)`: Standard HTTP security headers (`X-Content-Type-Options`,
+  `Referrer-Policy`, `Strict-Transport-Security`, and optional `X-Robots-Tag: noindex, nofollow`).
+- `redactSecret(value)`: Safe log redaction helper ensuring bearer tokens and API keys are never
+  emitted in telemetry.
+
+### `@tupynambalucas-dev/shared-core/schemas`
+
+- `AppProviderSchema`: Canonical enum (`github`, `gcloud`, `discord`, `meta`).
+- `CanonicalAppDriftPointerSchema`: Zero-leakage drift notification payload schema shared between
+  `foundation/identity` and `platform/communications`.
+- `HealthCheckResponseSchema`: Standard `/health` JSON contract across all Edge Workers.
+- `ApiErrorResponseSchema`: Uniform error envelope (`code`, `message`, `requestId`).

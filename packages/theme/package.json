@@ -1,7 +1,21 @@
 {
   "name": "@tupynambalucas-dev/corporate-theme",
   "version": "1.0.0",
-  "private": true,
+  "private": false,
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tupynambalucas-dev/docs.git",
+    "directory": "packages/theme"
+  },
+  "files": [
+    "dist",
+    "src/css",
+    "README.md"
+  ],
   "description": "Custom Docusaurus theme plugin (Thin Orchestrator) for the monorepo knowledge base.",
   "exports": {
     ".": {

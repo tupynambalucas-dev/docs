@@ -1,0 +1,30 @@
+---
+title: Ecosystem Domain Taxonomy
+sidebar_label: Domain Taxonomy
+sidebar_position: 1
+diataxis_type: explanation
+tags:
+  - ecosystem
+  - governance
+  - security
+---
+
+The `tupynambalucas-dev/ecosystem` sub-meta-repository organizes products by **business domain**,
+not by access control level.
+
+## Domain Buckets
+
+| Directory               | Domain Purpose                                           | Visibility Model                       |
+| :---------------------- | :------------------------------------------------------- | :------------------------------------- |
+| `ecosystem/commercial/` | Commercial SaaS solutions and monetized products         | Per-project (can be public or private) |
+| `ecosystem/internal/`   | Internal organization tools, utilities, and accelerators | Per-project (can be public or private) |
+| `ecosystem/oss/`        | Community open-source libraries and templates            | Public (Apache-2.0)                    |
+| `ecosystem/clients/`    | Dedicated B2B client engagements                         | Strictly private by default            |
+
+## Visibility and Documentation Rules
+
+- **Public Projects** (regardless of whether they live under `oss/`, `internal/`, or `commercial/`)
+  publish their public product guides in `docs-ecosystem.tupynambalucas.dev`.
+- **Private Projects** keep confidential documentation inside their own private repository and
+  deploy isolated Cloudflare Workers Static Assets gated by per-project Cloudflare Zero Trust
+  Access (`docs-<project>.tupynambalucas.dev`).

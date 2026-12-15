@@ -25,7 +25,10 @@
     "kb:docusaurus:portal:generate:changelog": "tsx tooling/generate-changelog.ts",
     "kb:docusaurus:portal:generate:roadmap": "tsx tooling/generate-roadmap.ts",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "deploy": "wrangler deploy",
+    "deploy:dry-run": "wrangler deploy --dry-run",
+    "deploy:preview": "wrangler versions upload"
   },
   "dependencies": {
     "@docusaurus/core": "catalog:docs-stack",
@@ -49,7 +52,7 @@
     "@tupynambalucas-dev/corporate-collections": "workspace:*",
     "@tupynambalucas-dev/corporate-preset": "workspace:*",
     "@tupynambalucas-dev/corporate-theme": "workspace:*",
-    "@tupynambalucas-dev/shared-config": "workspace:*",
+    "@tupynambalucas-dev/docs-config": "workspace:*",
     "@tupynambalucas-dev/studio-assets": "workspace:*",
     "clsx": "catalog:web-stack",
     "dotenv": "catalog:shared-stack",

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
-import projectConfig from "@tupynambalucas-dev/shared-config/project.config";
+import projectConfig from "@tupynambalucas-dev/docs-config/project.config";
 
 const require = createRequire(import.meta.url);
 const kbPkgPath =

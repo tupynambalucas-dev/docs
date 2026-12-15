@@ -1,0 +1,69 @@
+---
+title: Per-Project Zero Trust Documentation
+sidebar_label: Zero Trust Private Docs
+sidebar_position: 10
+diataxis_type: how-to
+tags:
+  - cloudflare
+  - zero-trust
+  - security
+  - docusaurus
+---
+
+Organizational domains (`ecosystem/internal/` and `ecosystem/commercial/`) each host both
+**public** and **private/confidential** projects. Documentation protection is therefore enforced
+**per project**, never assumed from a directory name.
+
+## Security Invariants for Confidential Projects
+
+1. **Repository Isolation**: Confidential `.mdx` files MUST NEVER be committed to the public
+   `tupynambalucas-dev/docs` repository. They live inside the private project's own repository
+   (for example, `<private-repo>/references/`).
+2. **Build Isolation**: Public Docusaurus builds emit full-text search indexes, JS route chunks,
+   and `sitemap.xml`. Mixing public and private docs in one Docusaurus build leaks confidential
+   content even if routes are hidden. Each private project builds its own isolated static bundle.
+3. **Reusable Corporate UI**: Private repositories install the published packages
+   `@tupynambalucas-dev/corporate-preset`, `@tupynambalucas-dev/corporate-theme`, and
+   `@tupynambalucas-dev/studio-assets` from GitHub Packages and pass `collectionsRoot: "./references"`
+   to the preset.
+4. **Dedicated Cloudflare Worker Static Assets**: Deploy each private documentation site to its
+   own Worker (`tupynambalucas-docs-<project>`) mapped to `docs-<project>.tupynambalucas.dev`.
+5. **Non-Indexable Headers**: Include `static/_headers` with `X-Robots-Tag: noindex, nofollow` and
+   `Cache-Control: private, no-store` on HTML documents.
+6. **Cloudflare Zero Trust Access (`/*`)**: Create a dedicated Self-Hosted Access Application in
+   Cloudflare Zero Trust covering `docs-<project>.tupynambalucas.dev/*`:
+   - **Identity Providers**: GitHub Organization SSO (restricted to the project team) and Email OTP
+     for authorized external stakeholders.
+   - **CI / Agent Access**: Scoped Cloudflare Access Service Tokens (`CF-Access-Client-Id` and
+     `CF-Access-Client-Secret`).
+   - **No Static Bypass**: Never add Access bypass rules for `/assets/*`, `/*.js`, or `/search-index.json`.
+
+## Minimal `docusaurus.config.ts` for a Private Repository
+
+```ts
+import type { Config } from "@docusaurus/types";
+import type { MonorepoPresetOptions } from "@tupynambalucas-dev/corporate-preset/options";
+
+const config: Config = {
+  title: "Private Project Docs",
+  url: "https://docs-project.tupynambalucas.dev",
+  baseUrl: "/",
+  noIndex: true,
+  presets: [
+    [
+      require.resolve("@tupynambalucas-dev/corporate-preset"),
+      {
+        collectionsRoot: "./references",
+        docs: {
+          collection: "docs",
+          routeBasePath: "/",
+        },
+        blog: false,
+        sitemap: false,
+      } satisfies MonorepoPresetOptions,
+    ],
+  ],
+};
+
+export default config;
+```

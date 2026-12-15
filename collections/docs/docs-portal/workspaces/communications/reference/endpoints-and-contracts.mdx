@@ -1,0 +1,40 @@
+---
+title: Endpoints and Contracts
+sidebar_label: Endpoints & Contracts
+sidebar_position: 3
+diataxis_type: reference
+workspace: communications
+tags:
+  - communications
+  - reference
+  - api
+---
+
+All Communications Edge Workers expose a standardized `/health` liveness endpoint conforming to
+`HealthCheckResponseSchema` from `@tupynambalucas-dev/shared-core/schemas`.
+
+## Notifications Worker (`notify.tupynambalucas.dev`)
+
+| Method | Path                        | Authentication                      | Purpose                                                         |
+| :----- | :-------------------------- | :---------------------------------- | :-------------------------------------------------------------- |
+| `GET`  | `/health`                   | Public                              | Liveness and service metadata probe                             |
+| `POST` | `/api/v1/contact`           | Cloudflare Turnstile                | Public contact form intake routed to email and `#contact-inbox` |
+| `POST` | `/api/v1/alerts`            | Bearer Token (`INTERNAL_API_TOKEN`) | Structured operational alert dispatch                           |
+| `POST` | `/api/v1/alerts/app-change` | Bearer Token (`INTERNAL_API_TOKEN`) | Zero-leakage app drift pointer dispatch                         |
+
+## Discord Interactions Worker (`discord.tupynambalucas.dev`)
+
+| Method | Path                        | Authentication            | Purpose                                                                                            |
+| :----- | :-------------------------- | :------------------------ | :------------------------------------------------------------------------------------------------- |
+| `GET`  | `/health`                   | Public                    | Liveness probe                                                                                     |
+| `POST` | `/api/interactions/org-ops` | Discord Ed25519 Signature | Slash Commands (`/status`, `/drift`, `/pr`, `/deploy`, `/profile-quiz`) and interactive components |
+
+## Meta Edge Worker (`meta.tupynambalucas.dev`)
+
+| Method | Path                        | Authentication                           | Purpose                                                      |
+| :----- | :-------------------------- | :--------------------------------------- | :----------------------------------------------------------- |
+| `GET`  | `/health`                   | Public                                   | Liveness probe                                               |
+| `GET`  | `/webhooks/meta`            | Hub Verify Token                         | Meta webhook subscription challenge handshake                |
+| `POST` | `/webhooks/meta`            | `X-Hub-Signature-256` (HMAC-SHA256)      | Verified webhook ingestion for WhatsApp and Instagram events |
+| `POST` | `/api/v1/whatsapp/template` | Bearer Token (`META_INTERNAL_API_TOKEN`) | Outbound WhatsApp Business HSM template dispatch             |
+| `POST` | `/api/v1/instagram/publish` | Bearer Token (`META_INTERNAL_API_TOKEN`) | Instagram Business media container creation and publishing   |

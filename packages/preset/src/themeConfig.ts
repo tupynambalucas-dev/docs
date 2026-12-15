@@ -1,54 +1,116 @@
 import { themes as prismThemes } from "prism-react-renderer";
 import type { ThemeConfig } from "./options";
 
+export interface BaseThemeConfigOptions {
+  portalTitle?: string;
+  showCommunity?: boolean;
+  showBlog?: boolean;
+  ecosystemUrl?: string;
+  coreDocsUrl?: string;
+  isEcosystemPortal?: boolean;
+}
+
 export function getBaseThemeConfig(
   projectConfig: Record<string, string>,
+  options: BaseThemeConfigOptions = {},
 ): ThemeConfig {
-  return {
-    image: "brand/logos/logo-mark-negative.svg",
-    colorMode: {
-      defaultMode: "light",
-      disableSwitch: true,
-      respectPrefersColorScheme: false,
+  const {
+    portalTitle = `${projectConfig.PROJECT_NAME} Docs`,
+    showCommunity = true,
+    showBlog = true,
+    ecosystemUrl = "https://docs-ecosystem.tupynambalucas.dev",
+    coreDocsUrl = "https://docs.tupynambalucas.dev",
+    isEcosystemPortal = false,
+  } = options;
+
+  const navbarItems: NonNullable<ThemeConfig["navbar"]>["items"] = [
+    {
+      type: "docSidebar",
+      sidebarId: "defaultSidebar",
+      position: "left",
+      label: "Documentation",
     },
-    navbar: {
-      title: `${projectConfig.PROJECT_NAME} Docs`,
-      logo: {
-        alt: `${projectConfig.PROJECT_NAME} Logo`,
-        src: "brand/logos/logo-mark-positive.svg",
-      },
-      items: [
-        {
-          type: "docSidebar",
-          sidebarId: "defaultSidebar",
+  ];
+
+  if (showCommunity) {
+    navbarItems.push({
+      to: "/community/support",
+      label: "Community",
+      position: "left",
+      activeBaseRegex: "/community/",
+    });
+  }
+
+  if (showBlog) {
+    navbarItems.push({
+      to: "/blog",
+      label: "Blog",
+      position: "left",
+    });
+  }
+
+  navbarItems.push(
+    isEcosystemPortal
+      ? {
+          href: coreDocsUrl,
+          label: "Core Platform",
           position: "left",
-          label: "Documentation",
-        },
-        {
-          to: "/community/support",
-          label: "Community",
-          position: "left",
-          activeBaseRegex: "/community/",
-        },
-        {
-          to: "/blog",
-          label: "Blog",
+        }
+      : {
+          href: ecosystemUrl,
+          label: "Ecosystem",
           position: "left",
         },
-        {
-          type: "localeDropdown",
-          position: "right",
-        },
-        {
-          href: `https://github.com/${projectConfig.GITHUB_ORG}/${projectConfig.REPOSITORY_NAME}`,
-          position: "right",
-          className: "header-github-link",
-          "aria-label": "GitHub repository",
-        },
-      ],
+    {
+      type: "localeDropdown",
+      position: "right",
     },
-    footer: {
-      links: [
+    {
+      href: `https://github.com/${projectConfig.GITHUB_ORG}/${projectConfig.REPOSITORY_NAME}`,
+      position: "right",
+      className: "header-github-link",
+      "aria-label": "GitHub repository",
+    },
+  );
+
+  const footerLinks = isEcosystemPortal
+    ? [
+        {
+          title: "Ecosystem Documentation",
+          items: [
+            {
+              label: "Overview",
+              to: "/docs/intro",
+            },
+            {
+              label: "Domain Taxonomy",
+              to: "/docs/explanation/domain-taxonomy",
+            },
+            {
+              label: "Public Catalog",
+              to: "/docs/reference/public-catalog",
+            },
+            {
+              label: "Consuming Shared Packages",
+              to: "/docs/guides/consuming-org-shared-packages",
+            },
+          ],
+        },
+        {
+          title: "Organization Portals",
+          items: [
+            {
+              label: "Core Platform Docs",
+              href: coreDocsUrl,
+            },
+            {
+              label: "Identity Portal",
+              href: "https://identity-portal.tupynambalucas.dev",
+            },
+          ],
+        },
+      ]
+    : [
         {
           title: "Documentation",
           items: [
@@ -65,46 +127,68 @@ export function getBaseThemeConfig(
               to: "/docs/reference/styleguide",
             },
             {
-              label: "Command Reference",
-              to: "/docs/reference/commands",
+              label: "Zero Trust Docs Guide",
+              to: "/docs/guides/per-project-zero-trust-docs",
             },
           ],
         },
         {
-          title: "Ecosystem",
+          title: "Core Bounded Contexts",
           items: [
             {
-              label: "Hub Workspace",
-              to: "/workspaces/hub",
+              label: "Communications",
+              to: "/docs/workspaces/communications/overview",
             },
             {
-              label: "Renderer Workspace",
-              to: "/workspaces/renderer",
+              label: "Shared Kernel",
+              to: "/docs/workspaces/shared/overview",
             },
             {
-              label: "Studio Workspace",
-              to: "/workspaces/studio",
+              label: "Foundation & Identity",
+              to: "/docs/workspaces/foundation/overview",
             },
             {
-              label: "Tools Workspace",
-              to: "/workspaces/tools",
+              label: "Ecosystem Portal",
+              href: ecosystemUrl,
             },
           ],
         },
         {
-          title: "Product",
+          title: "Governance",
           items: [
             {
-              label: "Master Plan & Vision",
-              to: "/docs/intro",
+              label: "Principles (DDD / SSOT)",
+              to: "/docs/explanation/principles/ddd-fsd",
             },
             {
               label: "Roadmap",
               to: "/community/roadmap",
             },
+            {
+              label: "Support & Community",
+              to: "/community/support",
+            },
           ],
         },
-      ],
+      ];
+
+  return {
+    image: "brand/logos/logo-mark-negative.svg",
+    colorMode: {
+      defaultMode: "light",
+      disableSwitch: true,
+      respectPrefersColorScheme: false,
+    },
+    navbar: {
+      title: portalTitle,
+      logo: {
+        alt: `${projectConfig.PROJECT_NAME} Logo`,
+        src: "brand/logos/logo-mark-positive.svg",
+      },
+      items: navbarItems,
+    },
+    footer: {
+      links: footerLinks,
       copyright: `
         <div class="footer__banner-container">
           <img src="/brand/logos/logo-horizontal-positive.svg" alt="${projectConfig.PROJECT_DOMAIN}" class="footer__banner" />

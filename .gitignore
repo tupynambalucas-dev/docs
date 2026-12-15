@@ -66,5 +66,13 @@ logs/
 # Docusaurus Services
 .docusaurus/
 .cache-loader/
+apps/ecosystem/i18n/
+apps/ecosystem/static/brand/
+apps/ecosystem/static/fonts/
+apps/ecosystem/static/icons/
+apps/ecosystem/static/images/
+apps/ecosystem/static/three/
+apps/ecosystem/static/tokens/
+apps/ecosystem/static/assets-manifest.json
 # Agent Plans Container (Ignored by Git, preserved for local @ attachment via .ignore / .rgignore)
 .agents/plans/

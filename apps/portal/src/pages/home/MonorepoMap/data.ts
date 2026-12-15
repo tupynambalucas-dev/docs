@@ -1,4 +1,4 @@
-import projectConfig from "@tupynambalucas-dev/shared-config/project.config";
+import projectConfig from "@tupynambalucas-dev/docs-config/project.config";
 
 export interface WorkspaceInfo {
   id: string;

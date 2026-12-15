@@ -6,7 +6,7 @@ import Link from "@docusaurus/Link";
 import gsap from "gsap";
 import { WORKSPACES, type WorkspaceInfo } from "./data";
 import styles from "./styles.module.css";
-import projectConfig from "@tupynambalucas-dev/shared-config/project.config";
+import projectConfig from "@tupynambalucas-dev/docs-config/project.config";
 
 export default function MonorepoMap() {
   const { i18n } = useDocusaurusContext();

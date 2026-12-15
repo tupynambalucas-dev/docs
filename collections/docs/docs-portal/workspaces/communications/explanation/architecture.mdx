@@ -1,0 +1,47 @@
+---
+title: Communications Architecture
+sidebar_label: Architecture
+sidebar_position: 2
+diataxis_type: explanation
+workspace: communications
+tags:
+  - communications
+  - architecture
+  - ddd
+---
+
+The Communications domain applies Domain-Driven Design (DDD) and the Interface Segregation
+Principle (ISP) so each Cloudflare Worker ships only the contracts and runtime code it requires.
+
+## Layered Dependency Graph
+
+```mermaid
+flowchart TD
+  SC["@tupynambalucas-dev/shared-core"] --> CC["@tupynambalucas-dev/communications-core"]
+  CC --> NOTIFY["communications-notifications (notify.tupynambalucas.dev)"]
+  CC --> DISCORD["communications-discord (discord.tupynambalucas.dev)"]
+  CC --> META["communications-meta (meta.tupynambalucas.dev)"]
+```
+
+## Subpath Isolation in `communications-core`
+
+Instead of exposing a monolithic barrel file, `@tupynambalucas-dev/communications-core` publishes
+four domain-scoped subpaths:
+
+- `@tupynambalucas-dev/communications-core/mailing`: Email dispatch contracts and sender invariants.
+- `@tupynambalucas-dev/communications-core/notifications`: Contact intake, operational alerts, and
+  canonical app-drift pointer validation.
+- `@tupynambalucas-dev/communications-core/discord`: Slash command definitions, Ed25519 signature
+  helpers, and `COMMUNITY_PROFILE_ROLES` metadata for stateless onboarding.
+- `@tupynambalucas-dev/communications-core/meta`: Meta Graph API v21+ error taxonomy, WhatsApp HSM
+  template limits, Instagram container rules, and webhook verification schemas.
+
+## Separation Between Platform Meta API and Commercial Omnichannel
+
+- **`platform/communications/meta`**: Organization-level outbound editorial notifications, HSM
+  template alerts, and Instagram publishing for `tupynambalucas.dev`.
+- **`ecosystem/commercial/omnichannel`**: Multi-tenant commercial SaaS inbox with persistent
+  1:1 conversation state and CRM workflows.
+
+Both share the same Meta Graph API ACL conventions while maintaining completely independent
+state boundaries and secrets.

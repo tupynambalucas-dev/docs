@@ -1,0 +1,36 @@
+---
+title: Identity Portal and Multi-Provider Apps
+sidebar_label: Identity Portal & Apps
+sidebar_position: 2
+diataxis_type: reference
+workspace: foundation
+tags:
+  - identity
+  - github-apps
+  - discord
+  - meta
+---
+
+Every organizational machine identity is declared using a standardized 3-file folder contract
+inside `foundation/identity/apps/<provider>/<app-slug>/`:
+
+1. `manifest.json`: Machine-readable metadata validated against Zod v4 schemas in
+   `foundation/identity/portal/core/src/schemas/manifest.schema.ts`.
+2. `description.md`: Human-readable operational purpose and security boundary statement.
+3. `README.md`: Provisioning, rotation, and reconciliation runbook.
+
+## Supported Providers
+
+| Provider  | Directory                           | Examples                                                  |
+| :-------- | :---------------------------------- | :-------------------------------------------------------- |
+| `github`  | `foundation/identity/apps/github/`  | `automation-app`, `ci-app`, `release-app`, `security-app` |
+| `gcloud`  | `foundation/identity/apps/gcloud/`  | `gwork-service-account`                                   |
+| `discord` | `foundation/identity/apps/discord/` | `org-comms`, `org-ops`, `org-community`                   |
+| `meta`    | `foundation/identity/apps/meta/`    | `org-meta`                                                |
+
+## Zero-Leakage Drift Detection
+
+On every push to `main`, `foundation/identity` reconciles declarative metadata where provider APIs
+permit (such as Discord `PATCH /applications/@me`) and emits a zero-leakage
+`CanonicalAppDriftPointerSchema` alert to `notify.tupynambalucas.dev` whenever manual console
+alignment is required.

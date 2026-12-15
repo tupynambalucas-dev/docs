@@ -1,5 +1,5 @@
 {
-  "name": "@tupynambalucas-dev/shared-config",
+  "name": "@tupynambalucas-dev/docs-config",
   "version": "1.0.0",
   "private": true,
   "description": "Global configuration and constant definitions shared across all workspaces.",
