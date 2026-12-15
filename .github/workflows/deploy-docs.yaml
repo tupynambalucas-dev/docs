@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   deployments: write
   pull-requests: write
 
@@ -51,21 +51,6 @@ jobs:
         run: |
           pnpm portal:generate:changelog
           pnpm portal:generate:roadmap
-
-      - name: Commit and Push Compiled Documents
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        env:
-          LEFTHOOK: '0'
-        run: |
-          git config --global user.name "tupynambalucas-automation[bot]"
-          git config --global user.email "tupynambalucas-automation[bot]@users.noreply.github.com"
-          git add CHANGELOG.md ROADMAP.md || true
-          if git diff --staged --quiet; then
-            echo "No changes to CHANGELOG.md or ROADMAP.md"
-          else
-            git commit -m "docs: update root CHANGELOG.md and ROADMAP.md [skip ci]"
-            git push
-          fi
 
       - name: Build Core Portal
         run: pnpm portal:build
