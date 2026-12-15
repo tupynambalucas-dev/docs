@@ -1,0 +1,76 @@
+---
+title: Package Manager & Turborepo Version Management
+sidebar_label: pnpm & Turborepo Standards
+sidebar_position: 4
+diataxis_type: how-to
+tags:
+  - pnpm
+  - turborepo
+  - monorepo
+  - tooling
+---
+
+This guide establishes the enterprise standard for running **pnpm** and **Turborepo** across all
+`tupynambalucas-dev` Bounded Context monorepos (`platform`, `foundation`, `docs`, `agent-mesh`,
+and `ecosystem/*`).
+
+---
+
+## 1. Division of Responsibilities: pnpm vs. Turborepo
+
+| Tool                | Responsibility                                                                                                                                                  | Example                                        |
+| :------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------- |
+| **pnpm (v12+)**     | Dependency resolution, content-addressable store, `pnpm-workspace.yaml` catalogs, strict `node_modules` isolation, and runtime/package-manager version pinning. | `pnpm install`, `pnpm --filter <pkg> <script>` |
+| **Turborepo (v2+)** | Dependency-graph task orchestration (`^build`, `^typecheck`), parallel execution, and deterministic build caching.                                              | `pnpm build` (invokes `turbo run build`)       |
+
+Developers and CI pipelines ALWAYS invoke `pnpm <script>` — never `corepack pnpm` in repository
+documentation or package scripts.
+
+---
+
+## 2. Why Corepack Is Not Used in Repository Scripts
+
+1. **Native Version Switching in pnpm 11/12**: Modern pnpm natively reads `devEngines.packageManager`
+   (and the legacy `packageManager` field) and automatically downloads and dispatches the exact
+   declared version via `pmOnFail: "download"` (enabled by default).
+2. **Turborepo 2 Standard**: Turborepo 2 officially recommends declaring `devEngines.packageManager`
+   in the root `package.json` alongside `packageManager` for backwards compatibility:
+
+```json
+{
+  "packageManager": "pnpm@12.6.0",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.6.0",
+      "onFail": "download"
+    }
+  }
+}
+```
+
+3. **Standalone Binary**: pnpm 12 ships as a standalone native executable (`https://pnpm.io/installation`)
+   and does not depend on Corepack shims bundled with Node.js.
+
+---
+
+## 3. Workstation Setup and Troubleshooting (Windows / Linux / macOS)
+
+If a workstation has an older global pnpm (for example, `pnpm 10.x` shadowed under
+`C:\Program Files\nodejs\pnpm.ps1`) trying to read a pnpm 12 lockfile, upgrade the global binary
+instead of prefixing commands with `corepack`:
+
+```powershell
+# 1. Check which pnpm binary is shadowed on PATH
+where.exe pnpm
+
+# 2. Remove legacy npm/nodejs shims if they point to pnpm 10.x, then install pnpm 12 standalone
+Invoke-WebRequest https://get.pnpm.io/install.ps1 -UseBasicParsing | Invoke-Expression
+
+# 3. Verify version (pnpm 12+ auto-switches per repository using devEngines.packageManager)
+pnpm --version
+```
+
+Once pnpm 12+ is installed on PATH, running plain `pnpm install`, `pnpm build`, `pnpm typecheck`,
+or `pnpm test` automatically uses the exact version pinned by each repository (`12.6.0` in
+`platform`/`foundation`/`docs`, or `10.x` in `agent-mesh`).
