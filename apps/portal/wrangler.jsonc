@@ -1,6 +1,6 @@
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
-  "name": "tupynambalucas-docs",
+  "name": "tupynambalucas-docs-core",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": true,

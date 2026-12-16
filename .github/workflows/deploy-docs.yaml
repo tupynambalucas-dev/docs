@@ -64,7 +64,7 @@ jobs:
 
       - name: Upload PR Preview (Core Portal)
         env:
-          CF_TOKEN: ${{ secrets.CLOUDFLARE_DOCS_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_DOCS_CORE_API_TOKEN }}
         if: github.event_name == 'pull_request' && env.CF_TOKEN != ''
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
@@ -75,7 +75,7 @@ jobs:
 
       - name: Upload PR Preview (Ecosystem Portal)
         env:
-          CF_TOKEN: ${{ secrets.CLOUDFLARE_DOCS_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_DOCS_ECOSYSTEM_API_TOKEN }}
         if: github.event_name == 'pull_request' && env.CF_TOKEN != ''
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
@@ -88,7 +88,7 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_DOCS_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          apiToken: ${{ secrets.CLOUDFLARE_DOCS_CORE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: apps/portal
           command: deploy
@@ -97,7 +97,7 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_DOCS_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          apiToken: ${{ secrets.CLOUDFLARE_DOCS_ECOSYSTEM_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: apps/ecosystem
           command: deploy
