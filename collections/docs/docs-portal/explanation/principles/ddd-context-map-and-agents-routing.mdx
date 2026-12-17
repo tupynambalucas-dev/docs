@@ -1,0 +1,43 @@
+---
+id: ddd-context-map-and-agents-routing
+title: DDD Context Map & Hierarchical AGENTS.md Routing
+sidebar_label: DDD Context Map & AGENTS.md
+description: Enterprise architecture for mapping DDD Bounded Contexts to the 3-layer AGENTS.md hierarchy and the T-A/T-B router creation test.
+---
+
+# DDD Context Map & Hierarchical `AGENTS.md` Routing
+
+`tupynambalucas-dev` aligns Domain-Driven Design (DDD) Bounded Contexts with cutting-edge AI Context Engineering (AAIF `AGENTS.md` specification + Anthropic attention-budget principles) so both human engineers and coding agents navigate multi-repository workspaces with minimal cognitive and token overhead.
+
+## 1. Organizational Context Map
+
+| Repository    | DDD Role                                     | Integration Pattern                                                                           |
+| :------------ | :------------------------------------------- | :-------------------------------------------------------------------------------------------- |
+| `org`         | Context Map & Mani Orchestrator              | Coordinates multi-repo workspaces; zero business logic.                                       |
+| `agent-mesh`  | Agent Tooling & MCP Platform                 | **Open Host Service** (MCP servers, skills, `audit-agents.cjs`).                              |
+| `foundation`  | Identity, Token Broker & Developer Toolchain | **Open Host Service** (`identity-portal`, Go Token Broker STS, `gh-tl`).                      |
+| `platform`    | Core Platform Runtime & Shared Kernel        | **Published Language** (`@tupynambalucas-dev/shared-core`, `shared-config`, `studio-assets`). |
+| `docs`        | Multi-Portal Documentation Delivery          | **Conformist** to `corporate-preset`, `corporate-theme`, and `studio-assets`.                 |
+| `ecosystem/*` | Commercial SaaS, Internal & OSS Products     | **Separate Ways** between products; consume shared packages via Published Language.           |
+
+## 2. Three-Layer `AGENTS.md` Ceiling
+
+Every `AGENTS.md` file is a **high-signal context router** (target **40–100 lines**, hard ceiling **150 lines**) that leads with **Commands-First** (`## Verification Commands`) and records only **non-inferable constraints**:
+
+1. **Layer 1 — Repository Root (`/AGENTS.md`)**: Workspace orchestrator, Context Map navigation, and cross-domain rules.
+2. **Layer 2 — Bounded Context Subsystem (`/<subsystem>/AGENTS.md`)**: Opens with `<context-hierarchy>`, defines Ubiquitous Language, dependency boundaries, and Layer-3 routing.
+3. **Layer 3 — Sovereign Executable Package OR Schema-Validated Declarative Catalog**:
+   - **Layer 3A (Executable/Buildable)**: Independent runtime/build boundary (`package.json`, `go.mod`, `wrangler.jsonc`), e.g. `foundation/identity/broker/` or `foundation/identity/portal/api/`.
+   - **Layer 3B (Declarative SSOT Catalog)**: Schema-validated catalog compiled by codegen (e.g. `foundation/identity/apps/`) whose dense provider guardrails are isolated from sibling packages.
+4. **Prohibited Locations**: Empty intermediate grouping folders (`portal/`, `packages/`, `servers/`, `core/`) and **Layer 4+** leaf folders (`apps/<provider>/<slug>/`, Diataxis quadrants, `.agents/plans/`).
+
+## 3. The T-A / T-B Router Creation Test
+
+Create an `AGENTS.md` + `README.md` pair in a directory **only** when both criteria hold:
+
+- **T-A (Real Boundary)**: The directory has its own build/runtime manifest (`package.json`, `go.mod`, `wrangler.*`, `pyproject.toml`), OR is a schema-validated declarative catalog, OR is a domain subsystem with distinct Ubiquitous Language.
+- **T-B (Non-Inferable Signal)**: At least 3 operational constraints exist that an agent cannot reliably infer by reading source code (generated files, forbidden dependency arrows, runtime gotchas such as Workers `RpcStub`, vault paths, or required wrapper commands).
+
+## 4. Automated Enforcement
+
+All repositories are audited deterministically using `audit-agents.cjs` (`@tupynambalucas-dev/plugin-atelier`) via `mani run audit-agents`, `lefthook` pre-commit hooks, and the organization-wide reusable workflow `tupynambalucas-dev/.github/.github/workflows/reusable-agents-context-audit.yml`.

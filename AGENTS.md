@@ -1,6 +1,16 @@
 # Documentation Hub Agent Context
 
 This document serves as the root context router (Layer 1) for AI agents operating in the
+
+## Verification Commands (Commands-First)
+
+```bash
+pnpm typecheck
+pnpm build
+pnpm --filter @tupynambalucas-dev/docs-portal build
+pnpm --filter @tupynambalucas-dev/docs-ecosystem build
+```
+
 `tupynambalucas-dev/docs` repository.
 
 ## Agent Persona

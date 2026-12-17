@@ -1,32 +1,37 @@
 <context-hierarchy>
-  <parent src="../../AGENTS.md" type="global-rules" />
-  <parent src="../AGENTS.md" type="bounded-context-rules" />
+  <parent src="../AGENTS.md" type="global-rules" />
   <system-instruction>
-    AGENT: You are operating in the collections sub-domain. If you have not read "../../AGENTS.md" and "../AGENTS.md" in this session, stop now and read both files using your file-reading tools before proceeding.
+    AGENT: You are operating in the collections bounded context (docs/collections). If you have not read "../AGENTS.md" in this session, stop now and read it before proceeding. Global and repository constraints are mandatory.
   </system-instruction>
 </context-hierarchy>
 
-# Collections Workspace Context
+# Collections Bounded Context Agent Context Router (`@tupynambalucas-dev/collections`)
 
-This document serves as the sub-domain context router (Layer 3) for the collections/ workspace.
+Layer-2 context router for `@tupynambalucas-dev/collections`, hosting modular Diataxis `.mdx` documentation collections and Crowdin locale files consumed by `apps/portal` (`docs-core`) and `apps/ecosystem` (`docs-ecosystem`).
 
-## Purpose
+## Verification Commands (Commands-First)
 
-This workspace (`@tupynambalucas-dev/collections`) stores modular documentation and blog collections that can be dynamically imported into Docusaurus portal applications.
+```bash
+pnpm --filter @tupynambalucas-dev/docs-portal build
+pnpm --filter @tupynambalucas-dev/docs-ecosystem build
+```
 
 ## Directory Layout
 
-- [docs/](./docs/): Documentation collections structured under the Diátaxis framework.
-  - [docs/docs-main/](./docs/docs-main/): Primary documentation collection covering explanation, guides, reference, and tutorials.
-  - [docs/community-main/](./docs/community-main/): Community guidelines, study ethics, and academic roadmap.
-- [blogs/](./blogs/): Chronological and topic-based blog collections.
-  - [blogs/blog-main/](./blogs/blog-main/): Main technical blog collection with author and tag configurations.
-- [package.json](./package.json): Workspace package manifest defining subpath exports.
+| Collection | Path | Target Portal |
+| :--- | :--- | :--- |
+| **Core Portal Docs** | [`docs/docs-portal/`](./docs/docs-portal/) | `docs-core.tupynambalucas.dev` |
+| **Ecosystem Portal Docs** | [`docs/ecosystem-portal/`](./docs/ecosystem-portal/) | `docs-ecosystem.tupynambalucas.dev` |
+| **Community Portal Docs** | [`docs/community-portal/`](./docs/community-portal/) | Community Diataxis collection |
+| **Locales** | [`locales/`](./locales/) | Crowdin localization bundles (`messages-portal`, `messages-ecosystem`) |
+| **Manifest** | [`package.json`](./package.json) | Subpath exports for portal consumers |
 
 ## Scoped Guardrails
 
-- MUST write all educational content inside docs/ and blogs/ in Brazilian Portuguese (pt-BR).
-- MUST use the .mdx file extension for all content files.
-- MUST structure documentation collections according to the four Diátaxis quadrants.
-- MUST keep documents clean with overview.mdx, intro.mdx, and _category_.json files.
-- MUST NOT use emojis or placeholder tokens.
+- **MDX v3 Strictness**: Use `.mdx` extension, escape bare `<` / `{` outside code fences, and ensure unique `"key"` fields in `_category_.json` across sibling quadrants to prevent Docusaurus `pt-BR` sidebar key collisions.
+- **Per-Project Zero Trust Confidentiality**: Private commercial/client repositories MUST NOT store confidential `.mdx` content in this public repository.
+- **Layer 4+ Prohibition**: NEVER create `AGENTS.md` inside Diataxis quadrants (`tutorials/`, `guides/`, `reference/`, `explanation/`).
+
+## Required Skills
+
+- `docusaurus-architect`, `docusaurus-mdx-architect`, `docusaurus-auditor`.
