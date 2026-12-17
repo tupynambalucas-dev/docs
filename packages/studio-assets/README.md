@@ -1,31 +1,42 @@
-# Studio Design System & Assets Package
+# Docs Studio Assets (`@tupynambalucas-dev/studio-assets`)
 
-The `studio/assets` package (`@repo/studio/assets`) exports brand identity assets, design system tokens, CSS theme definitions, and React SVG icon components.
-
----
-
-## Package Contents
-
-- **[tokens/](./tokens/)**: CSS variables, color scales, and Tailwind theme configuration.
-- **[icons/](./icons/)**: React SVG icon library.
-- **[brand/](./brand/)**: SVG logos and identity mark source files.
-- **[three/](./three/)**: 3D scene assets.
-- **[assets-manifest.json](./assets-manifest.json)**: Asset inventory manifest.
+Publishable build-time package providing canonical CSS color tokens (`tokens.css`, `theme.css`), brand SVG logos, and React icon components consumed by `@tupynambalucas-dev/corporate-theme` and organizational Docusaurus v3 portals.
 
 ---
 
-## Usage in Monorepo
+## 1. Overview & Responsibilities
 
-Import styles and components directly in consuming applications:
+`@tupynambalucas-dev/studio-assets` bridges organizational visual identity into static documentation builds (`docs-core.tupynambalucas.dev`, `docs-ecosystem.tupynambalucas.dev`, and private per-project portals) without runtime CDN coupling for CSS theme variables.
 
-```tsx
-import { IconGithub } from '@repo/studio/assets/icons';
-import '@repo/studio/assets/theme.css';
+---
+
+## 2. Structure & Exports
+
+| Export Subpath | Target | Purpose |
+| :--- | :--- | :--- |
+| `./tokens.css` | `src/tokens/tokens.css` | Core brand palette CSS custom properties (`#4c4d9a`, `#2e55a3`, `#aa77a7`, `#1c1c21`). |
+| `./theme.css` | `src/tokens/theme.css` | Light/dark theme semantic CSS variables. |
+| `./logos/*` | `src/brand/logos/*` | Canonical horizontal and mark SVG logos. |
+| `./icons` | `src/icons/index.tsx` | Typed React icon exports. |
+| `./assets-manifest.json` | `src/assets-manifest.json` | Declarative asset metadata catalog. |
+
+---
+
+## 3. Configuration & Usage
+
+```css
+@import '@tupynambalucas-dev/studio-assets/tokens.css';
+@import '@tupynambalucas-dev/studio-assets/theme.css';
 ```
 
 ---
 
-## Development Scripts
+## 4. Development & Verification
 
-- `pnpm typecheck`: Validates TypeScript type compliance across assets and token exports.
-- `pnpm lint`: Runs ESLint checks.
+```bash
+pnpm --filter @tupynambalucas-dev/studio-assets typecheck
+pnpm --filter @tupynambalucas-dev/studio-assets lint
+```
+
+- [Package Context Router](./AGENTS.md)
+- [Docs Root Documentation](../../README.md)

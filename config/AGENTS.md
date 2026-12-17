@@ -9,6 +9,13 @@
 
 This document serves as the bounded context router (Layer 2) for the config/ workspace.
 
+
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/docs-config typecheck
+```
+
 ## Purpose
 
 The config workspace acts as the programmatic single source of truth for Academic Lab configurations, Prettier formatting rules, and base TypeScript compiler settings.
