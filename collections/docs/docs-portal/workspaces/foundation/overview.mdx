@@ -12,15 +12,15 @@ tags:
 
 The `tupynambalucas-dev/foundation` monorepo provides the sovereign operational bedrock of the
 organization: machine identities, multi-provider application manifests, the Cloudflare Identity
-Portal, ephemeral GitHub App Token Broker, custom WSL2 distributions, and host virtualization.
+Portal, custom WSL2 distributions, host virtualization, and the `gh-tl` Go CLI.
 
 ## Core Subsystems
 
 - **`foundation/identity/apps/`**: Declarative Single Source of Truth (SSOT) manifests for all
   organization applications across `github/`, `gcloud/`, `discord/`, and `meta/`.
-- **`foundation/identity/portal/`**: Static Site Generated (SSG) governance dashboard deployed to
-  `identity-portal.tupynambalucas.dev` on Cloudflare Workers Static Assets.
-- **`foundation/identity/broker/`**: Go-based Security Token Service (STS) issuing short-lived
-  GitHub App installation tokens.
-- **`foundation/tools/`**: Developer toolchain, GitHub CLI extensions, and Infisical provisioning
-  helpers.
+- **`foundation/identity/portal/`**: Static Site Generated (SSG) governance dashboard and Cloudflare
+  Worker API deployed to `identity-portal.tupynambalucas.dev`.
+- **`foundation/extensions/gh-tl/`**: Cross-platform Go developer CLI (`tl` / `gh tl`) for
+  cryptographic onboarding, host readiness, WSL2 lifecycle, and Agent Mesh sync.
+- **`foundation/distributions/` & `foundation/virtualization/`**: Custom WSL2 `.wsl` distributions
+  and Windows host virtualization specs.
