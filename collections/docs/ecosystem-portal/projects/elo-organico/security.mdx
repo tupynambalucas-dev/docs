@@ -1,0 +1,43 @@
+---
+id: security
+title: Security Architecture
+sidebar_label: Security
+sidebar_position: 4
+diataxis_type: reference
+tags:
+  - ecosystem
+  - elo-organico
+  - security
+  - cloudflare-turnstile
+---
+
+# Elo Organico Security Architecture
+
+Elo Organico enforces defense-in-depth across bot protection, brute-force mitigation, session integrity, and secret isolation.
+
+## 1. Bot Protection (Cloudflare Turnstile)
+
+- **Client-Side (React 19)**: `AuthFeature` embeds `@marsidev/react-turnstile` in Managed Mode; form submission stays disabled until a valid `turnstileToken` is issued.
+- **Server-Side (Fastify 5)**: `AuthService` validates every `turnstileToken` and client IP against `https://challenges.cloudflare.com/turnstile/v0/siteverify`; `LoginDTOSchema` and `RegisterDTOSchema` require the token unconditionally.
+
+## 2. Brute-Force Mitigation
+
+- **Rate Limiting (`@fastify/rate-limit`)**: 100 req/min/IP globally; strictly **5 attempts/min/IP** on `/api/auth/login` and `/api/auth/register` (`HTTP 429`).
+- **Account Lockout**: 5 consecutive failed logins lock the account for **15 minutes** (`loginAttempts`, `lockUntil` on the `User` model).
+
+## 3. Data & Session Protection
+
+- **Anti-Enumeration**: Unified `INVALID_CREDENTIALS` error with constant-time Bcrypt comparison even for unknown emails.
+- **Signed Sessions & CSRF**: HS256 JWTs, signed HTTP-only cookies, and mandatory `CSRF-Token` validation (`@fastify/csrf-protection`) on state-changing requests.
+
+## 4. Mandatory Environment Variables
+
+Never commit active `.env*` or `secrets.env.json` files. Maintain `*.example` templates and resolve production values via Infisical Cloud:
+
+| Variable                  | Owner                   | Purpose                                                                  |
+| :------------------------ | :---------------------- | :----------------------------------------------------------------------- |
+| `TURNSTILE_SECRET_KEY`    | `instance/services/api` | Server-side Cloudflare Turnstile Siteverify secret.                      |
+| `JWT_SECRET`              | `instance/services/api` | Signing and verifying authentication JWTs.                               |
+| `SESSION_SECRET`          | `instance/services/api` | Encrypting signed HTTP-only session cookies.                             |
+| `MONGO_URI`               | `instance/services/api` | MongoDB Replica Set (`rs0`) or Atlas connection URI.                     |
+| `VITE_TURNSTILE_SITE_KEY` | `instance/services/web` | Public Turnstile site key (safe for client bundle / Docker build `ARG`). |

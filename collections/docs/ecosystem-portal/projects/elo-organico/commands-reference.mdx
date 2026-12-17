@@ -1,0 +1,50 @@
+---
+id: commands-reference
+title: Command Reference
+sidebar_label: Commands Reference
+sidebar_position: 5
+diataxis_type: reference
+tags:
+  - ecosystem
+  - elo-organico
+  - cli
+---
+
+# Elo Organico Command Reference
+
+Authoritative pnpm, Turborepo, and Docker Compose scripts defined in `ecosystem/commercial/elo-organico/package.json`.
+
+## 1. Monorepo Quality & Dependencies
+
+```bash
+pnpm install --frozen-lockfile   # Deterministic CI dependency install
+pnpm typecheck                   # Parallel TypeScript validation via Turborepo
+pnpm lint                        # ESLint Flat Config validation
+pnpm build                       # Production build across all workspaces
+```
+
+## 2. Instance Bounded Context (`@elo-instance/*`)
+
+| Command                                        | Action                                                                  |
+| :--------------------------------------------- | :---------------------------------------------------------------------- |
+| `pnpm instance:up`                             | Starts local MongoDB Replica Set (`rs0`) and Redis containers.          |
+| `pnpm instance:dev`                            | Boots infrastructure plus API (`:3000`) and Web (`:5173`) concurrently. |
+| `pnpm instance:down`                           | Stops local containers and releases ports `3000` and `5173`.            |
+| `pnpm instance:reset`                          | Destroys local Docker volumes and reinitializes a clean stack.          |
+| `pnpm instance:staging` / `pnpm instance:prod` | Builds and runs staging/production Compose topologies.                  |
+
+## 3. Portal Bounded Context (`@elo-portal/*`)
+
+| Command                                  | Action                                                     |
+| :--------------------------------------- | :--------------------------------------------------------- |
+| `pnpm portal:up`                         | Starts local Portal infrastructure containers.             |
+| `pnpm portal:dev`                        | Boots Portal API (`:3001`) and Web (`:5174`) concurrently. |
+| `pnpm portal:down` / `pnpm portal:reset` | Stops or resets Portal Docker stacks.                      |
+
+## 4. Studio & GitHub Flow
+
+```bash
+pnpm penpot:up                   # Start self-hosted Penpot Studio
+pnpm penpot:down                 # Stop self-hosted Penpot Studio
+git commit -S -m "feat(instance): <description>"
+```

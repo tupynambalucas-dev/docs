@@ -1,0 +1,57 @@
+---
+id: architecture
+title: Technical Architecture
+sidebar_label: Architecture
+sidebar_position: 2
+diataxis_type: explanation
+tags:
+  - ecosystem
+  - elo-organico
+  - architecture
+  - ddd
+---
+
+# Elo Organico Technical Architecture
+
+Elo Organico is built as a sovereign TypeScript monorepo orchestrated with **pnpm Workspaces**, **pnpm Catalogs** (`catalogMode: 'strict'`), and **Turborepo**, strictly partitioning business domains into DDD Bounded Contexts.
+
+## 1. Bounded Context Topology
+
+```text
+elo-organico/
+├── instance/            # Community shop bounded context (@elo-instance/{core,api,web})
+├── portal/              # Global SaaS hub bounded context (@elo-portal/{core,api,web})
+├── studio/              # Brand tokens, assets, and self-hosted Penpot
+├── shared/              # Shared TypeScript/ESLint/Prettier and Git hook configs
+└── tools/               # Operational CLI and MCP tooling
+```
+
+Core engineering principles (**SOLID**, **SSOT**, **Inherited Configuration**, **DDD & FSD**) are inherited centrally from the organization's `docs-core` portal.
+
+## 2. Technology Stack
+
+| Layer                | Technologies                                                                                                         |
+| :------------------- | :------------------------------------------------------------------------------------------------------------------- |
+| **Orchestration**    | Node.js 22+, pnpm 11+ (strict catalogs), Turborepo, TypeScript 6, ESLint 10 (Flat Config), Prettier 3                |
+| **Backend (`api`)**  | Fastify v5, Mongoose + MongoDB Replica Set (`rs0` for ACID transactions), Zod v4, BullMQ + Redis (`ioredis`), Sentry |
+| **Frontend (`web`)** | React 19, Vite 8, Zustand (atomic selectors), Tailwind CSS v4, GSAP, `i18next`, Cloudflare Turnstile                 |
+
+## 3. Backend Layered Pattern
+
+Every API domain follows strict unidirectional layering:
+
+`Controller -> Service -> Repository -> Model`
+
+- **Controller**: HTTP I/O, route definitions, and Zod DTO validation.
+- **Service**: Business rules, cross-model transactions, and external integrations (Turnstile, EFI Bank).
+- **Repository**: Database persistence abstraction receiving injected Mongoose models.
+- **Model**: Mongoose schemas and data integrity constraints.
+
+## 4. Frontend State Orchestration (FSD & Zustand)
+
+- **State vs. Actions Separation**: Pure domain calculations (e.g., basket totals) are kept out of Zustand stores for deterministic unit testing.
+- **Atomic Selectors**: Components subscribe strictly via narrow domain hooks (`useCartItems()`, `useCartActions()`) rather than monolithic stores, eliminating redundant React 19 re-renders.
+
+## 5. Self-Hosted Infrastructure
+
+Local and production stacks run via Docker Compose with a mandatory MongoDB **Replica Set (`rs0`)** initialized by `db-init` to guarantee ACID transactions during cycle closings and Pix settlements, paired with Redis for rate limiting, sessions, and BullMQ queues.
