@@ -1,0 +1,47 @@
+---
+id: workspaces
+title: Workspaces Reference
+sidebar_label: Workspaces
+sidebar_position: 3
+diataxis_type: reference
+tags:
+  - ecosystem
+  - elo-organico
+  - workspaces
+---
+
+# Elo Organico Workspaces Reference
+
+Authoritative breakdown of the sovereign workspaces inside `ecosystem/commercial/elo-organico`.
+
+## 1. Instance Workspace (`instance/`)
+
+Primary active bounded context powering standalone community shops:
+
+| Package              | Path                      | Role                                                                                     |
+| :------------------- | :------------------------ | :--------------------------------------------------------------------------------------- |
+| `@elo-instance/core` | `instance/packages/core/` | Shared Zod v4 DTOs, Mongoose models, and domain invariants (SSOT).                       |
+| `@elo-instance/api`  | `instance/services/api/`  | Fastify v5 REST API (`:3000`), MongoDB Replica Set `rs0`, Redis/BullMQ, Turnstile & Pix. |
+| `@elo-instance/web`  | `instance/services/web/`  | React 19 + Vite 8 storefront and admin dashboard (`:5173`).                              |
+
+## 2. Portal Workspace (`portal/`)
+
+Global SaaS hub and multi-tenant orchestration layer (Phase 2 roadmap):
+
+| Package            | Path                    | Role                                                                    |
+| :----------------- | :---------------------- | :---------------------------------------------------------------------- |
+| `@elo-portal/core` | `portal/packages/core/` | Tenant registration, subscription plan, and global auth contracts.      |
+| `@elo-portal/api`  | `portal/services/api/`  | Fastify v5 global API (`:3001`) for hub provisioning and billing.       |
+| `@elo-portal/web`  | `portal/services/web/`  | React 19 SaaS landing page and tenant administration console (`:5174`). |
+
+## 3. Studio, Shared & Tools Workspaces
+
+| Workspace  | Path                                                               | Role                                                                          |
+| :--------- | :----------------------------------------------------------------- | :---------------------------------------------------------------------------- |
+| **Studio** | `studio/assets/`, `studio/penpot/`                                 | Brand identity tokens, icons, and self-hosted Penpot v2 workspace.            |
+| **Shared** | `shared/config/`, `shared/git/`                                    | Inherited TypeScript/ESLint/Prettier configurations and `lefthook` Git hooks. |
+| **Tools**  | `tools/agents/`, `tools/github/`, `tools/mcp/`, `tools/turborepo/` | Operational automation scripts and MCP utilities.                             |
+
+:::note
+Documentation for Elo Organico is hosted centrally in this `docs-ecosystem` portal (`tupynambalucas-dev/docs`). The legacy local `docs/` Docusaurus app inside `elo-organico` has been retired to eliminate maintenance duplication.
+:::

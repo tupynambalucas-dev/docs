@@ -1,0 +1,66 @@
+---
+id: overview
+title: Elo Organico Platform Overview
+sidebar_label: Overview
+sidebar_position: 1
+diataxis_type: explanation
+tags:
+  - ecosystem
+  - commercial
+  - elo-organico
+---
+
+# Elo Organico Platform (`ecosystem/commercial/elo-organico`)
+
+Elo Organico is a commercial management platform bridging organic producers and conscious consumers through **Scheduled Sharing Cycles**, automating seasonal harvest catalogs, order consolidation, and Pix bank reconciliation.
+
+## 1. Value Proposition & Operational Flow
+
+Elo Organico replaces ad-hoc spreadsheets and fragmented messaging with a deterministic cycle workflow:
+
+| Audience                     | Core Capability                                                                                                               |
+| :--------------------------- | :---------------------------------------------------------------------------------------------------------------------------- |
+| **Consumers**                | Clean storefront (`@elo-instance/web`) with real-time seasonal availability, custom baskets, and instant Pix checkout.        |
+| **Coordinators & Suppliers** | Automated product list ingestion, order consolidation, inventory control (`@elo-instance/api`), and financial reconciliation. |
+
+### Operational Lifecycle
+
+1. **Cycle Configuration**: Coordinators schedule purchase windows through `@elo-instance/web`.
+2. **Product Ingestion**: Seasonal supplier catalogs are parsed into structured items.
+3. **Purchase Window**: Members assemble baskets and submit orders against live stock.
+4. **Pix Settlement & Reconciliation**: Direct Pix payment integration (EFI Bank, 1.19% per transaction) confirms orders automatically.
+
+## 2. Strategic Focus: Single-Instance Mastery to Multi-Tenant SaaS
+
+The platform uses a **Singleton Platform / Multi-Tenant Instance** strategy:
+
+- **Phase 1 (Active Priority — `@elo-instance/*`)**: Standalone community shop (`api`, `web`, `core`) delivering complete operational reliability for a single community hub.
+- **Phase 2 (SaaS Evolution — `@elo-portal/*`)**: Global SaaS entry point for tenant onboarding, subscription plans, and automated provisioning of isolated `@elo-instance/*` container pairs.
+
+## 3. Hosting & Cost Profile
+
+- **Primary Self-Hosted Target**: Hetzner Cloud Linux VPS (fixed monthly cost, co-located MongoDB Replica Set `rs0` + Redis via Docker Compose) behind Cloudflare DNS/proxy.
+- **Serverless Alternative**: Google Cloud Run with managed MongoDB Atlas and Redis Cloud for variable idle workloads.
+
+## 4. Quick Start
+
+Ensure **Node.js 22+**, **pnpm 11+**, and **Docker** are installed:
+
+```bash
+pnpm install
+
+# Copy required .env.*.example templates for instance/
+cp instance/infrastructure/docker/.env.example instance/infrastructure/docker/.env
+cp instance/services/api/.env.dev.example instance/services/api/.env.dev
+cp instance/services/web/.env.dev.example instance/services/web/.env.dev
+
+# Boot MongoDB Replica Set + Redis + API (:3000) + Web (:5173)
+pnpm instance:dev
+```
+
+## 5. Deep-Dive Documentation
+
+- [Technical Architecture](./architecture.mdx)
+- [Workspaces Reference](./workspaces.mdx)
+- [Security Architecture](./security.mdx)
+- [Command Reference](./commands-reference.mdx)
