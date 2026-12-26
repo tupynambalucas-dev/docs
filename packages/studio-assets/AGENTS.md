@@ -1,13 +1,10 @@
 <context-hierarchy>
   <parent src="../../AGENTS.md" type="global-rules" />
-  <system-instruction>
-    AGENT: You are operating in @tupynambalucas-dev/studio-assets (docs/packages/studio-assets). If you have not read "../../AGENTS.md" in this session, stop now and read it before proceeding. Global and repository constraints are mandatory.
-  </system-instruction>
 </context-hierarchy>
 
-# Docs Studio Assets Package Agent Context Router (`@tupynambalucas-dev/studio-assets`)
+# Docs Studio Assets Agent Context Router (`@tupynambalucas-dev/studio-assets`)
 
-Layer-3 context router for `@tupynambalucas-dev/studio-assets` (`docs/packages/studio-assets/`), the publishable design tokens (`tokens.css`, `theme.css`), React icons, and brand SVG package consumed by `@tupynambalucas-dev/corporate-theme` and both Docusaurus portals.
+Layer-3 context router for `@tupynambalucas-dev/studio-assets` (`docs/packages/studio-assets/`), the publishable design tokens (`tokens.css`, `theme.css`), React icons, and brand SVG package consumed by `@tupynambalucas-dev/corporate-theme` and organizational Docusaurus v3 portals.
 
 ## Verification Commands (Commands-First)
 
@@ -16,19 +13,26 @@ pnpm --filter @tupynambalucas-dev/studio-assets typecheck
 pnpm --filter @tupynambalucas-dev/studio-assets lint
 ```
 
-## Navigation & Exports
+## Architectural Boundaries & Ubiquitous Language
 
-| Structural Unit | Path | Responsibility |
-| :--- | :--- | :--- |
-| **Package Docs** | [`README.md`](./README.md) | Subpath exports, CSS tokens, and GitHub Packages consumption. |
-| **Package Manifest** | [`package.json`](./package.json) | Public exports (`./tokens.css`, `./theme.css`, `./logos/*`, `./icons`, `./assets-manifest.json`). |
-| **Source Assets** | [`src/`](./src/) | CSS custom properties, SVG brand marks, and TypeScript declarations. |
+- **Build-Time Brand Contract**: Delivers canonical CSS custom properties, SVG brand marks, and typed React icons into static documentation builds without runtime CDN coupling.
+- **Public Subpath Exports**: Exposes `./tokens.css`, `./theme.css`, `./logos/*`, `./icons`, and `./assets-manifest.json` via [`package.json`](./package.json).
+- **Creative Source Boundary**: Raw source files (`.psd`, `.ai`, `.blend`) reside exclusively in R2 `tupynambalucas-studio-creative`, never in this package.
 
-## Operational Guardrails
+## Navigation Table
 
-- Keep `publishConfig.registry` pinned to `https://npm.pkg.github.com` and subpath exports backward-compatible with `corporate-theme` and external private doc portals.
-- Never embed secrets or private creative source files (`.psd`, `.ai`, `.blend`) in this public build-time package; raw creative sources reside exclusively in R2 `tupynambalucas-studio-creative`.
+| Layer | Structural Unit | Documentation / Source | Responsibility |
+| :---: | :--- | :--- | :--- |
+| **3** | **Package Docs** | [`README.md`](./README.md) | Subpath exports, CSS tokens, and GitHub Packages consumption. |
+| **Cfg** | **Package Manifest** | [`package.json`](./package.json) | Public exports and GitHub Packages publish config. |
+| **Src** | **Source Assets** | [`src/`](./src/) | CSS custom properties, SVG brand marks, and TypeScript declarations. |
+
+## Operational & Security Guardrails
+
+- **Publish Contract**: Keep `publishConfig.registry` pinned to `https://npm.pkg.github.com` and preserve subpath export backward compatibility for `corporate-theme` and external private doc portals.
+- **Public Package Hygiene**: Never embed secrets, private client logos, or raw creative source files in this public package.
 
 ## Required Skills
 
-- `docusaurus-architect`, `readme-architect`, `pnpm-workspace-architect`.
+- **Docusaurus**: `docusaurus-architect`, `readme-architect`.
+- **Packaging**: `pnpm-workspace-architect`, `package-publish-operator`.

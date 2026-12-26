@@ -1,96 +1,54 @@
-# Documentation Hub Agent Context Router (`tupynambalucas-dev/docs`)
+# Documentation Hub Agent Context Router
 
-Layer-1 root context router for `tupynambalucas-dev/docs`, hosting multi-instance Docusaurus v3 portals, Diataxis MDX collections, reusable presets/themes, and Crowdin localization pipelines.
+Layer-1 root context router for `tupynambalucas-dev/docs` (`@tupynambalucas-dev/docs`), hosting multi-instance Docusaurus v3 portals, Diataxis MDX collections, reusable presets/themes, brand tokens, and Crowdin localization pipelines.
+When operating inside the `org` umbrella workspace, also inherit root organizational policies from [`../AGENTS.md`](../AGENTS.md).
 
 ## Verification Commands (Commands-First)
 
 ```bash
+# Workspace-wide typecheck, lint, and build
 pnpm typecheck
+pnpm lint
 pnpm build
-pnpm --filter @tupynambalucas-dev/docs-portal build
-pnpm --filter @tupynambalucas-dev/docs-ecosystem build
+
+# Portal-scoped builds and Cloudflare Workers dry-runs
+pnpm portal:build
+pnpm ecosystem:build
 ```
 
-## Agent Persona
+## Architectural Boundaries & Ubiquitous Language
 
-- **Role**: Senior Technical Writer & Documentation Systems Architect.
-- **Tone**: Clear, authoritative, structured, didactic, and accessible.
-- **Responsibility**: Author, organize, and structure enterprise-grade documentation across all
-  organization bounded contexts. Ensure compliance with the Diataxis framework, MDX v3 syntax,
-  multi-instance Docusaurus plugins, Cloudflare Workers Static Assets delivery, and automated
-  Crowdin localization workflows.
+- **Repository Slug**: `tupynambalucas-dev/docs` (`@tupynambalucas-dev/docs`).
+- **Workspace Orchestrator**: [`package.json`](./package.json), [`pnpm-workspace.yaml`](./pnpm-workspace.yaml), [`turbo.json`](./turbo.json), and [`crowdin.yml`](./crowdin.yml).
+- **Decoupled Collections Architecture**: Source `.mdx` docs, blogs, and Crowdin locales live strictly in `collections/` (`@tupynambalucas-dev/corporate-collections`); portal apps (`apps/portal`, `apps/ecosystem`) are pure compilation and Cloudflare Workers Static Assets delivery shells.
+- **Per-Project Zero Trust Confidentiality**: `ecosystem/internal/` and `ecosystem/commercial/` contain both public and private projects. Confidentiality is enforced per project: private projects NEVER commit `.mdx` content here; they consume published `@tupynambalucas-dev/corporate-preset` and `@tupynambalucas-dev/corporate-theme` from GitHub Packages and deploy isolated Cloudflare Zero Trust Workers (`X-Robots-Tag: noindex, nofollow`).
 
-## Repository Entry Points
+## Bounded Context Navigation
 
-- [README.md](./README.md): Primary developer and contributor entry point for the repository.
-- [crowdin.yml](./crowdin.yml): Configuration mapping for Crowdin localization pipelines across
-  both Core (`messages-portal`) and Ecosystem (`messages-ecosystem`) portals.
-- [agent-mesh](../agent-mesh/AGENTS.md): Organization AI agent governance and skills (via `org`).
+| Layer | Bounded Context / Package | Context Router | Documentation | Responsibility |
+| :---: | :--- | :--- | :--- | :--- |
+| **1** | **Monorepo Root (`.`)** | [`AGENTS.md`](./AGENTS.md) | [`README.md`](./README.md) | Workspace orchestration, Crowdin config, and CI/CD pipelines. |
+| **2** | **Collections (`collections/`)** | [`collections/AGENTS.md`](./collections/AGENTS.md) | [`collections/README.md`](./collections/README.md) | Diataxis `.mdx` collections (`docs/`, `blogs/`) and Crowdin `locales/`. |
+| **2** | **Config (`config/`)** | [`config/AGENTS.md`](./config/AGENTS.md) | [`config/README.md`](./config/README.md) | Shared `project.config.ts`, Prettier, and base TypeScript settings. |
+| **3** | **Core Portal (`apps/portal/`)** | [`apps/portal/AGENTS.md`](./apps/portal/AGENTS.md) | [`apps/portal/README.md`](./apps/portal/README.md) | Core & community portal (`docs.tupynambalucas.dev`). |
+| **3** | **Ecosystem Portal (`apps/ecosystem/`)** | [`apps/ecosystem/AGENTS.md`](./apps/ecosystem/AGENTS.md) | [`apps/ecosystem/README.md`](./apps/ecosystem/README.md) | Public ecosystem portal (`docs-ecosystem.tupynambalucas.dev`). |
+| **3** | **Preset (`packages/preset/`)** | [`packages/preset/AGENTS.md`](./packages/preset/AGENTS.md) | [`packages/preset/README.md`](./packages/preset/README.md) | Publishable multi-instance Docusaurus v3 preset and Crowdin sync. |
+| **3** | **Theme (`packages/theme/`)** | [`packages/theme/AGENTS.md`](./packages/theme/AGENTS.md) | [`packages/theme/README.md`](./packages/theme/README.md) | Publishable Thin Orchestrator Docusaurus theme. |
+| **3** | **Studio Assets (`packages/studio-assets/`)** | [`packages/studio-assets/AGENTS.md`](./packages/studio-assets/AGENTS.md) | [`packages/studio-assets/README.md`](./packages/studio-assets/README.md) | Publishable CSS design tokens, React icons, and SVG brand marks. |
 
-## Bounded Contexts
+## Operational & Security Guardrails
 
-- [apps/portal](./apps/portal/README.md) ([`AGENTS.md`](./apps/portal/AGENTS.md)): Core organization & platform documentation portal
-  deployed to Cloudflare Workers Static Assets (`docs.tupynambalucas.dev` and `docs-core.tupynambalucas.dev`).
-- [apps/ecosystem](./apps/ecosystem/README.md) ([`AGENTS.md`](./apps/ecosystem/AGENTS.md)): Public ecosystem documentation portal for
-  open-source, public internal, and public commercial products (`docs-ecosystem.tupynambalucas.dev`).
-- [collections](./collections/README.md) ([`AGENTS.md`](./collections/AGENTS.md)): Centralized MDX documentation, blog, and locale
-  collections (`@tupynambalucas-dev/corporate-collections`):
-  - `docs/docs-portal/`: Core platform, foundation, communications, shared kernel, and Zero Trust guides.
-  - `docs/community-portal/`: Community governance, support, and roadmap.
-  - `docs/ecosystem-portal/`: Public ecosystem product catalog, domain taxonomy, and package consumption guides.
-  - `blogs/portal-blog/`: Engineering blog and release articles.
-  - `locales/`: UI message bundles (`messages-portal`, `messages-ecosystem`) and Crowdin translations.
-- [packages/preset](./packages/preset/README.md) ([`AGENTS.md`](./packages/preset/AGENTS.md)): Publishable Docusaurus preset
-  (`@tupynambalucas-dev/corporate-preset`) supporting multi-instance collections, external
-  `collectionsRoot`, and Docusaurus v3 `locales-sync`.
-- [packages/theme](./packages/theme/README.md) ([`AGENTS.md`](./packages/theme/AGENTS.md)): Publishable Docusaurus theme
-  (`@tupynambalucas-dev/corporate-theme`) for public portals and isolated private Zero Trust docs.
-- [packages/studio-assets](./packages/studio-assets/package.json) ([`AGENTS.md`](./packages/studio-assets/AGENTS.md)): Publishable brand tokens,
-  logos, and visual assets (`@tupynambalucas-dev/studio-assets`).
-- [config](./config/package.json) ([`AGENTS.md`](./config/AGENTS.md)): Internal docs workspace configuration package
-  (`@tupynambalucas-dev/docs-config`).
+- **3-Layer Ceiling**: Never create `AGENTS.md` inside empty grouping folders (`apps/`, `packages/`) or Layer-4+ Diataxis quadrants (`tutorials/`, `how-to-guides/`, `reference/`, `explanation/`).
+- **Crowdin Localization Barrier**: Never edit generated `i18n/` directories manually; author source content in `en-US` inside `collections/` and let Crowdin sync `pt-BR`.
+- **MDX v3 Compliance**: Use `.mdx` extensions, self-closing HTML tags (`<br />`), and explicit language tags on all fenced code blocks.
+- **Secret Hygiene**: Never commit `.env*`, `.dev.vars`, or tokens; deploy portals with scoped per-Worker Cloudflare API tokens via Infisical.
 
-## Per-Project Zero Trust Documentation Policy
+## Architectural Plans & Dual-Storage Matrix
 
-`ecosystem/internal/` and `ecosystem/commercial/` are organizational domains that each contain
-both public and private projects. Confidentiality is enforced **per project**, never by folder name:
-
-- **Public projects** (core, OSS, public internal, public commercial) are documented in this
-  public repository (`apps/portal` or `apps/ecosystem`).
-- **Private or confidential projects** MUST NEVER commit sensitive `.mdx` content into this public
-  repository. Each private repository maintains its own `references/` folder, consumes the published
-  `@tupynambalucas-dev/corporate-preset` and `@tupynambalucas-dev/corporate-theme` packages, builds
-  an isolated Cloudflare Worker Static Assets deployment (`docs-<project>.tupynambalucas.dev`) with
-  `X-Robots-Tag: noindex, nofollow`, and enforces a dedicated Cloudflare Zero Trust Access application
-  covering `/*`.
-
-## Global Constraints
-
-- **Language Policy**:
-  - All `AGENTS.md`, `README.md`, configuration files, and source MDX files in `collections/` MUST
-    be written in English (`en-US`). Localized translations (e.g., `pt-BR`) are managed via Crowdin.
-  - All architectural plan suites inside `.agents/plans/` MUST be written in Brazilian Portuguese (`pt-BR`).
-- MUST NOT use Unicode emojis in any technical document, README, code, or commit.
-- MUST NOT use placeholders (e.g., `TODO`, `TBD`).
-- MUST sign all Git commits with SSH: `git commit -S -m "..."`.
-- MUST use relative paths for all Markdown links. Absolute filesystem paths are strictly forbidden.
-- MUST format all files according to Prettier standards (2-space indent, max 100-character line width).
-
-## Architectural Plans & Artifact Dual-Storage Standard
-
-Architectural blueprints, technical analyses, and execution reports follow the organization lifecycle:
-- **3-Folder Lifecycle**: Plans reside in `.agents/plans/{pending,completed,superseded}/<slug>/`.
-- **Mandatory Suite Format (`pt-BR`)**: `README.md`, ordered modules (`01-*.md`, ...), `decisions.md`,
-  pending-only `manual-actions.md`, living `roadmap.md`, and `report.md`.
-- **Dual-Storage Invariant**: Every plan suite in `<appDataDir>/brain/<conversation-id>/<slug>/`
-  MUST be mirrored identically (SHA-256 parity) in `.agents/plans/{pending,completed}/<slug>/`.
+- Plans reside under `.agents/plans/{pending,backlog,completed,superseded}/<slug>/` in `pt-BR` and stay mirrored in `<appDataDir>/brain/<conversation-id>/<slug>/`.
 
 ## Required Skills
 
-When authoring or updating documentation in this repository, agents MUST activate:
-
-- **`plan-architect`**: For `.agents/plans/` suites and Dual-Storage validation.
-- **`router-architect`**: For `AGENTS.md` files under the 3-layer bounded context ceiling.
-- **`readme-architect` / `readme-auditor`**: For `README.md` authoring and link auditing.
-- **`docusaurus-architect`, `docusaurus-mdx-architect`, `docusaurus-auditor`**: For Diataxis
-  collections, MDX v3 compliance, Docusaurus presets, and Crowdin localization.
+- **Docusaurus**: `docusaurus-architect`, `docusaurus-mdx-architect`, `docusaurus-auditor`.
+- **Cloudflare**: `wrangler`, `workers-best-practices`.
+- **Governance**: `router-architect`, `readme-architect`, `readme-auditor`, `plan-architect`.

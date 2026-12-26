@@ -1,28 +1,39 @@
 <context-hierarchy>
-  <parent src="../../AGENTS.md" type="bounded-context-rules" />
-  <system-instruction>
-    AGENT: You are operating in the preset bounded context. If you have not read "../../AGENTS.md" in this session, stop now and read it using your file-reading tools before proceeding.
-  </system-instruction>
+  <parent src="../../AGENTS.md" type="global-rules" />
 </context-hierarchy>
 
-# Sub-Domain: Docs Preset
+# Corporate Preset Agent Context Router (`@tupynambalucas-dev/corporate-preset`)
 
-This workspace (`@tupynambalucas-dev/corporate-preset`) is a reusable Docusaurus preset that encapsulates all plugins, sidebars, AST transformers, and L10n synchronization for the tupynambalucas.dev documentation.
+Layer-3 context router for `@tupynambalucas-dev/corporate-preset` (`docs/packages/preset/`), the publishable Docusaurus v3 preset encapsulating multi-instance docs/blog plugins, sidebars, AST transformers, and Crowdin locale synchronization.
 
----
+## Verification Commands (Commands-First)
 
-## 1. Sub-Domain Guardrails
+```bash
+pnpm --filter @tupynambalucas-dev/corporate-preset typecheck
+pnpm --filter @tupynambalucas-dev/corporate-preset lint
+pnpm --filter @tupynambalucas-dev/corporate-preset build
+```
 
-1. **Dependency Ownership**: This package MUST own all `@docusaurus/plugin-*` and `@docusaurus/theme-*` dependencies. Consuming Docusaurus services MUST NOT declare them directly.
-2. **Sidebars Resolution**: Because `sidebarPath` in `plugin-content-docs` resolves relative to the consuming service root, `sidebarPath` MUST use `require.resolve()` pointing to the exported `sidebars/index.ts`.
-3. **L10n Plugin Integration**: The preset embeds `plugins/crowdin/index.ts`. It acts as a decoupled bridge, automatically copying L10n packages from the collections namespace `locales/` directory into the service `i18n/` target directory during build.
-4. **No Service Coupling**: The preset MUST NOT assume the existence of specific files in consuming services unless exposed via `MonorepoPresetOptions`.
+## Architectural Boundaries & Ubiquitous Language
 
----
+- **Plugin & Peer Dependency Ownership**: Encapsulates `@docusaurus/plugin-*` and `@docusaurus/theme-*` wiring so consuming portals stay lean and consistent.
+- **Sidebar Resolution**: Because `sidebarPath` resolves relative to the consuming portal root, ALWAYS resolve exported sidebars via `require.resolve()`.
+- **External Consumer Compatibility**: Published to GitHub Packages (`https://npm.pkg.github.com`) for both public portals and isolated private Zero Trust documentation workers; MUST NOT assume hardcoded monorepo-only paths unless configurable via `MonorepoPresetOptions`.
 
-## 2. Scoped Operations
+## Navigation Table
 
-Run these scripts from the monorepo root:
+| Layer | Structural Unit | Documentation / Source | Responsibility |
+| :---: | :--- | :--- | :--- |
+| **3** | **Package Docs** | [`README.md`](./README.md) | Preset features, `MonorepoPresetOptions` usage, and scripts. |
+| **Cfg** | **Package Manifest** | [`package.json`](./package.json) | Public ESM exports (`.`, `./themeConfig`, `./options`, `./sidebars`). |
+| **Src** | **Preset Source** | [`src/`](./src/) | Preset entrypoint, remark plugins, Crowdin bridge, and sidebars. |
 
-- `pnpm kb:docusaurus:preset:typecheck`: Validates TypeScript type safety.
-- `pnpm kb:docusaurus:preset:lint`: Lints preset source code.
+## Operational & Security Guardrails
+
+- **Publish Contract**: Keep `publishConfig.registry` pinned to `https://npm.pkg.github.com` and maintain backward compatibility across exported subpaths (`dist/`).
+- **L10n Bridge Safety**: The Crowdin plugin copies locale bundles from `collections/locales/` into consuming portal `i18n/` at build time; never mutate source `locales/` during build.
+
+## Required Skills
+
+- **Docusaurus**: `docusaurus-architect`, `docusaurus-auditor`.
+- **Packaging**: `pnpm-workspace-architect`, `package-publish-operator`.

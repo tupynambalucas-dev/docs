@@ -1,35 +1,42 @@
 <context-hierarchy>
   <parent src="../AGENTS.md" type="global-rules" />
-  <system-instruction>
-    AGENT: You are operating in the config bounded context. If you have not read "../AGENTS.md" in this session, stop now and read it using your file-reading tools before proceeding. Global constraints are mandatory.
-  </system-instruction>
 </context-hierarchy>
 
-# Configuration Workspace Context
+# Docs Config Bounded Context Agent Context Router (`@tupynambalucas-dev/docs-config`)
 
-This document serves as the bounded context router (Layer 2) for the config/ workspace.
-
+Layer-2 context router for `@tupynambalucas-dev/docs-config` (`docs/config/`), the internal configuration single source of truth exporting shared project metadata, Prettier rules, and base TypeScript compiler settings across the `docs` monorepo.
 
 ## Verification Commands (Commands-First)
 
 ```bash
-pnpm --filter @tupynambalucas-dev/docs-config typecheck
+pnpm typecheck
+pnpm lint
 ```
 
-## Purpose
+## Architectural Boundaries & Ubiquitous Language
 
-The config workspace acts as the programmatic single source of truth for Academic Lab configurations, Prettier formatting rules, and base TypeScript compiler settings.
+- **Zero Internal Coupling**: Leaf configuration package consumed by `apps/*` and `packages/*`; MUST NOT depend on any other internal workspace package.
+- **Typed Exports**: [`src/project.config.ts`](./src/project.config.ts) provides strongly typed site variables and brand metadata consumed by `remark-project-variables` and Docusaurus configs.
+- **Subpath Contract**: Exports `./tsconfig.base.json`, `./prettierrc.json`, `./.prettierignore`, and `./project.config` via [`package.json`](./package.json).
 
-## Directory Layout
+## Navigation Table
 
-- [src/project.config.ts](./src/project.config.ts): Programmatic source of truth for project metadata, researcher name, and site variables.
-- [src/prettierrc.json](./src/prettierrc.json): Monorepo-wide code formatting standards.
-- [src/.prettierignore](./src/.prettierignore): Exclusions for automated code formatting.
-- [src/tsconfig.base.json](./src/tsconfig.base.json): Shared TypeScript configuration inherited by all workspaces.
-- [package.json](./package.json): Package manifest exporting configuration paths.
+| Layer | Structural Unit | Documentation / Source | Responsibility |
+| :---: | :--- | :--- | :--- |
+| **2** | **Package Docs** | [`README.md`](./README.md) | Export map, configuration usage, and conventions. |
+| **Src** | **Project Config** | [`src/project.config.ts`](./src/project.config.ts) | Centralized site variables, author metadata, and domain constants. |
+| **Cfg** | **Prettier Config** | [`src/prettierrc.json`](./src/prettierrc.json) | Workspace-wide formatting rules (`2` spaces, `100` char width). |
+| **Cfg** | **Base TSConfig** | [`src/tsconfig.base.json`](./src/tsconfig.base.json) | Shared TypeScript compiler options inherited by workspaces. |
 
-## Scoped Guardrails
+## Operational & Security Guardrails
 
-- MUST keep configuration variables strongly typed and export both named and default objects.
-- MUST NOT add dependencies on other internal monorepo packages.
-- MUST keep all values updated to reflect the author Lucas Tupynambá and Academic Lab.
+- **Backward-Compatible Exports**: Keep named and default exports in `src/project.config.ts` strongly typed and aligned with `tupynambalucas.dev` branding.
+- **No Secrets**: Configuration files are public and bundled into static sites; never place tokens, API keys, or private URLs here.
+
+## Architectural Plans & Dual-Storage Matrix
+
+- Active plans reside under `../.agents/plans/{pending,backlog,completed,superseded}/` in `pt-BR` and stay mirrored in Dual-Storage.
+
+## Required Skills
+
+- **Repository Governance**: `tsconfig-project-refs`, `pnpm-workspace-architect`, `readme-architect`.

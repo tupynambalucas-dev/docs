@@ -1,49 +1,42 @@
 <context-hierarchy>
-  <parent src="../../AGENTS.md" type="bounded-context-rules" />
-  <system-instruction>
-    AGENT: You are operating in the portal bounded context. If you have not read "../../AGENTS.md" in this session, stop now and read it using your file-reading tools before proceeding.
-  </system-instruction>
+  <parent src="../../AGENTS.md" type="global-rules" />
 </context-hierarchy>
 
-# Sub-Domain: Portal Documentation Service
+# Core Docs Portal Agent Context Router (`@tupynambalucas-dev/corporate-portal`)
 
-This workspace ([portal/](./)) manages the primary Docusaurus documentation portal for the tupynambalucas.dev knowledge base.
+Layer-3 context router for `@tupynambalucas-dev/corporate-portal` (`docs/apps/portal/`), the primary organization and platform Docusaurus v3 portal (`https://docs.tupynambalucas.dev`) deployed to Cloudflare Workers Static Assets.
 
----
+## Verification Commands (Commands-First)
 
-## 1. Local Architecture
+```bash
+pnpm --filter @tupynambalucas-dev/corporate-portal typecheck
+pnpm --filter @tupynambalucas-dev/corporate-portal lint
+pnpm --filter @tupynambalucas-dev/corporate-portal build
+pnpm --filter @tupynambalucas-dev/corporate-portal deploy:dry-run
+```
 
-This workspace is strictly a presentation and compilation engine. All documentation, community pages, and blog posts are dynamically consumed from the sibling collections workspace (`../../../collections/namespaces/portal/content/`).
+## Architectural Boundaries & Ubiquitous Language
 
-- [src/](./src/): Custom React components, page templates, and layouts.
-  - [src/pages/](./src/pages/): MDX landing pages and custom layout files.
-- [scripts/](./scripts/): Scripts orchestrating documentation dev/build pipelines.
-- [docusaurus.config.ts](./docusaurus.config.ts): Primary Docusaurus configuration wiring presets, collections, and plugins.
+- **Presentation Shell Only**: Never create `docs/`, `community/`, or `blog/` directories here; all `.mdx` content and locales are mounted dynamically from `@tupynambalucas-dev/corporate-collections` (`collections/docs/docs-portal/`, `collections/docs/community-portal/`, `collections/blogs/portal-blog/`).
+- **AST Variable Transformer**: The preset injects `remark-project-variables`; author agnostic brand tokens resolved from `@tupynambalucas-dev/docs-config/project.config`.
+- **Generated Files**: Transient `i18n/` translations are bridged from `collections/locales/` during build; NEVER edit `i18n/` manually.
 
----
+## Navigation Table
 
-## 2. Workspace Guardrails
+| Layer | Structural Unit | Documentation / Source | Responsibility |
+| :---: | :--- | :--- | :--- |
+| **3** | **Package Docs** | [`README.md`](./README.md) | Portal architecture, local dev commands, and deployment guide. |
+| **Cfg** | **Docusaurus Config** | [`docusaurus.config.ts`](./docusaurus.config.ts) | Multi-instance preset wiring, locales (`en`, `pt-BR`), and aliases. |
+| **Src** | **Pages & Components** | [`src/`](./src/) | Custom React layouts and landing pages (`src/pages/`). |
+| **Ops** | **Build Scripts** | [`scripts/`](./scripts/) | Docusaurus build and asset orchestration scripts. |
 
-1. **AST Variable Transformer**: The workspace uses the `remark-project-variables` AST plugin (provided by the preset). Agents MUST write agnostic tokens like `tupynambalucas.dev` instead of hardcoded brand names.
-2. **Translation Synchronization**: Docusaurus requires the `i18n/` directory to be present locally during build. The preset plugin acts as a bridge, copying L10n translations from `../../../collections/namespaces/portal/locales/` into `i18n/` before build. Agents MUST NOT edit files in `i18n/` manually.
-3. **No Direct Content Creation**: Agents MUST NOT create `docs/`, `community/`, or `blog/` content directories inside this workspace. All documentation authoring must happen in the `knowledge-base/collections/namespaces/portal/content/` workspace.
+## Operational & Security Guardrails
 
----
+- **Token Isolation**: Deploy strictly with the scoped Core Portal Cloudflare API token via Infisical; never reuse Ecosystem Portal tokens.
+- **No Direct Content Authoring**: All documentation updates belong in `../../collections/`; keep this package focused on presentation and compilation.
+- **Changelog & Roadmap Generation**: Use `pnpm portal:generate:changelog` and `pnpm portal:generate:roadmap` rather than hand-editing generated release pages.
 
-## 3. Required Skill
+## Required Skills
 
-When creating, updating, or reviewing any configuration or `.mdx` file within this workspace, agents MUST activate the `docusaurus-expert` skill by name before beginning.
-
----
-
-## 4. Scoped Operations
-
-Run these scripts via pnpm filters from the monorepo root:
-
-- `pnpm kb:docusaurus:portal:dev`: Runs the development server on port 3002.
-- `pnpm kb:docusaurus:portal:dev:pt`: Runs development server for Portuguese locale.
-- `pnpm kb:docusaurus:portal:build`: Executes the Docusaurus production build for all locales (`en`, `pt-BR`).
-- `pnpm kb:docusaurus:portal:preview`: Builds and serves the static production output.
-- `pnpm kb:docusaurus:portal:typecheck`: Validates TypeScript type safety.
-- `pnpm kb:docusaurus:portal:lint`: Runs ESLint quality checks.
-- `pnpm kb:docusaurus:portal:clear`: Clears Docusaurus build caches.
+- **Docusaurus**: `docusaurus-architect`, `docusaurus-mdx-architect`, `docusaurus-auditor`.
+- **Cloudflare**: `wrangler`, `workers-best-practices`.
