@@ -22,32 +22,37 @@ flowchart TD
   end
 
   subgraph PackageLayer ["Shared Packages (packages/ & config/)"]
-    ConfigPkg["config (@tupynambalucas-dev/corporate-config)"]
+    ConfigPkg["config (@tupynambalucas-dev/docs-config)"]
     PresetPkg["packages/preset (@tupynambalucas-dev/corporate-preset)"]
     ThemePkg["packages/theme (@tupynambalucas-dev/corporate-theme)"]
-    AssetsPkg["packages/studio-assets (Brand SVG & Visual Assets)"]
+    AssetsPkg["packages/studio-assets (@tupynambalucas-dev/studio-assets)"]
   end
 
-  subgraph AppLayer ["Application Shell (apps/)"]
+  subgraph AppLayer ["Application Shells (apps/)"]
     PortalApp["apps/portal (@tupynambalucas-dev/corporate-portal)"]
+    EcosystemApp["apps/ecosystem (@tupynambalucas-dev/ecosystem-portal)"]
   end
 
   DocsCol --> PortalApp
+  DocsCol --> EcosystemApp
   BlogsCol --> PortalApp
   LocalesCol --> PortalApp
+  LocalesCol --> EcosystemApp
   ConfigPkg --> PresetPkg
   ThemePkg --> PresetPkg
   AssetsPkg --> ThemePkg
   PresetPkg --> PortalApp
+  PresetPkg --> EcosystemApp
 ```
 
 ```text
 docs/
 ├── .agents/                 # Agent Mesh plugin bindings (plugins.json) and PreToolUse hooks
 ├── apps/
-│   └── portal/              # @tupynambalucas-dev/corporate-portal (Docusaurus v3 web application)
+│   ├── ecosystem/           # @tupynambalucas-dev/ecosystem-portal (Public ecosystem portal)
+│   └── portal/              # @tupynambalucas-dev/corporate-portal (Core Docusaurus v3 portal)
 ├── collections/             # @tupynambalucas-dev/corporate-collections (MDX docs, blogs, locales)
-├── config/                  # @tupynambalucas-dev/corporate-config (Centralized portal metadata)
+├── config/                  # @tupynambalucas-dev/docs-config (Centralized portal metadata)
 ├── packages/
 │   ├── preset/              # @tupynambalucas-dev/corporate-preset (Multi-instance Docusaurus preset)
 │   ├── studio-assets/       # Brand vector icons, logos, and visual tokens
@@ -68,11 +73,12 @@ docs/
 | Subsystem / Workspace | Package / Scope | Documentation | Agent Context | Responsibilities |
 | :--- | :--- | :--- | :--- | :--- |
 | **`apps/portal`** | `@tupynambalucas-dev/corporate-portal` | [`apps/portal/README.md`](./apps/portal/README.md) | [`apps/portal/AGENTS.md`](./apps/portal/AGENTS.md) | Central Docusaurus v3 application shell, routing, and build scripts. |
+| **`apps/ecosystem`** | `@tupynambalucas-dev/ecosystem-portal` | [`apps/ecosystem/README.md`](./apps/ecosystem/README.md) | [`apps/ecosystem/AGENTS.md`](./apps/ecosystem/AGENTS.md) | Public ecosystem product catalog and package documentation portal. |
 | **`collections`** | `@tupynambalucas-dev/corporate-collections` | [`collections/README.md`](./collections/README.md) | [`collections/AGENTS.md`](./collections/AGENTS.md) | Diátaxis MDX documentation collections (`docs/`), blogs (`blogs/`), and UI locales (`locales/`). |
 | **`packages/preset`** | `@tupynambalucas-dev/corporate-preset` | [`packages/preset/README.md`](./packages/preset/README.md) | [`packages/preset/AGENTS.md`](./packages/preset/AGENTS.md) | Custom Docusaurus preset orchestrating multi-instance docs and blog plugins. |
 | **`packages/theme`** | `@tupynambalucas-dev/corporate-theme` | [`packages/theme/README.md`](./packages/theme/README.md) | [`packages/theme/AGENTS.md`](./packages/theme/AGENTS.md) | Custom Docusaurus theme components, navigation chrome, and styling tokens. |
-| **`packages/studio-assets`** | `@tupynambalucas-dev/studio-assets` | [`packages/studio-assets/README.md`](./packages/studio-assets/README.md) | *(inherits root)* | Brand SVG marks, icons, and visual assets consumed by the documentation theme. |
-| **`config`** | `@tupynambalucas-dev/corporate-config` | [`config/README.md`](./config/README.md) | [`config/AGENTS.md`](./config/AGENTS.md) | Shared TypeScript configuration package (`project.config.ts`). |
+| **`packages/studio-assets`** | `@tupynambalucas-dev/studio-assets` | [`packages/studio-assets/README.md`](./packages/studio-assets/README.md) | [`packages/studio-assets/AGENTS.md`](./packages/studio-assets/AGENTS.md) | Brand SVG marks, icons, and visual assets consumed by the documentation theme. |
+| **`config`** | `@tupynambalucas-dev/docs-config` | [`config/README.md`](./config/README.md) | [`config/AGENTS.md`](./config/AGENTS.md) | Shared TypeScript configuration package (`project.config.ts`). |
 | **`.agents`** | Agent Customizations | [`.agents/README.md`](./.agents/README.md) | [`.agents/AGENTS.md`](./.agents/AGENTS.md) | `@tupynambalucas-dev/agent-mesh` plugin registrations and safety hooks. |
 
 ---
@@ -137,6 +143,8 @@ pnpm portal:dev:pt
 | `pnpm portal:lint` | Runs ESLint & MDX validation across `portal`, `preset`, `theme`, and `collections`. |
 | `pnpm portal:generate:changelog` | Compiles `CHANGELOG.md` from structured collection release entries. |
 | `pnpm portal:generate:roadmap` | Compiles `ROADMAP.md` from structured collection roadmap entries. |
+| `pnpm ecosystem:dev` | Starts `@tupynambalucas-dev/ecosystem-portal` local dev server on port `3003`. |
+| `pnpm ecosystem:build` | Builds the production Ecosystem Portal static bundle via Turborepo. |
 | `pnpm build` | Runs `turbo run build` across all workspaces. |
 | `pnpm typecheck` | Runs `turbo run typecheck` across all workspaces. |
 | `pnpm lint` | Runs `turbo run lint` across all workspaces. |
