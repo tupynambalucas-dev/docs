@@ -1,10 +1,10 @@
-docs-backup/
+﻿docs-backup/
 
 # ---------------------------------------------------------------- #
 #  GLOBAL MONOREPO GITIGNORE
 # ---------------------------------------------------------------- #
 
-# --- Dependências & Gerenciadores de Pacote ---
+# --- DependÃªncias & Gerenciadores de Pacote ---
 node_modules/
 .pnpm-store/
 .vscode-test/
@@ -12,7 +12,7 @@ node_modules/
 # --- GitHub ---
 .github/workflows/disabled/
 
-# --- Builds e Compilação (Frontend, Backend & Shared) ---
+# --- Builds e CompilaÃ§Ã£o (Frontend, Backend & Shared) ---
 dist/
 build/
 out/
@@ -20,7 +20,7 @@ coverage/
 *.tsbuildinfo
 .eslintcache
 
-# --- Ambiente e Segredos (CRÍTICO) ---
+# --- Ambiente e Segredos (CRÃTICO) ---
 .env
 *.env.*
 .env.*
@@ -35,7 +35,7 @@ mongo-keyfile
 *.key
 REGULATIONS_AND_GUIDELINES_STRATEGY.md
 
-# --- Logs e Diagnósticos ---
+# --- Logs e DiagnÃ³sticos ---
 logs/
 *.log
 npm-debug.log*
@@ -76,3 +76,6 @@ apps/ecosystem/static/tokens/
 apps/ecosystem/static/assets-manifest.json
 # Agent Plans Container (Ignored by Git, preserved for local @ attachment via .ignore / .rgignore)
 .agents/plans/
+
+# Local CLI Caches
+.cloudflare/
