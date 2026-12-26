@@ -1,6 +1,6 @@
-# Documentation Hub Agent Context
+# Documentation Hub Agent Context Router (`tupynambalucas-dev/docs`)
 
-This document serves as the root context router (Layer 1) for AI agents operating in the
+Layer-1 root context router for `tupynambalucas-dev/docs`, hosting multi-instance Docusaurus v3 portals, Diataxis MDX collections, reusable presets/themes, and Crowdin localization pipelines.
 
 ## Verification Commands (Commands-First)
 
@@ -10,8 +10,6 @@ pnpm build
 pnpm --filter @tupynambalucas-dev/docs-portal build
 pnpm --filter @tupynambalucas-dev/docs-ecosystem build
 ```
-
-`tupynambalucas-dev/docs` repository.
 
 ## Agent Persona
 
@@ -31,25 +29,25 @@ pnpm --filter @tupynambalucas-dev/docs-ecosystem build
 
 ## Bounded Contexts
 
-- [apps/portal](./apps/portal/README.md): Core organization & platform documentation portal
+- [apps/portal](./apps/portal/README.md) ([`AGENTS.md`](./apps/portal/AGENTS.md)): Core organization & platform documentation portal
   deployed to Cloudflare Workers Static Assets (`docs.tupynambalucas.dev` and `docs-core.tupynambalucas.dev`).
-- [apps/ecosystem](./apps/ecosystem/README.md): Public ecosystem documentation portal for
+- [apps/ecosystem](./apps/ecosystem/README.md) ([`AGENTS.md`](./apps/ecosystem/AGENTS.md)): Public ecosystem documentation portal for
   open-source, public internal, and public commercial products (`docs-ecosystem.tupynambalucas.dev`).
-- [collections](./collections/README.md): Centralized MDX documentation, blog, and locale
+- [collections](./collections/README.md) ([`AGENTS.md`](./collections/AGENTS.md)): Centralized MDX documentation, blog, and locale
   collections (`@tupynambalucas-dev/corporate-collections`):
   - `docs/docs-portal/`: Core platform, foundation, communications, shared kernel, and Zero Trust guides.
   - `docs/community-portal/`: Community governance, support, and roadmap.
   - `docs/ecosystem-portal/`: Public ecosystem product catalog, domain taxonomy, and package consumption guides.
   - `blogs/portal-blog/`: Engineering blog and release articles.
   - `locales/`: UI message bundles (`messages-portal`, `messages-ecosystem`) and Crowdin translations.
-- [packages/preset](./packages/preset/README.md): Publishable Docusaurus preset
+- [packages/preset](./packages/preset/README.md) ([`AGENTS.md`](./packages/preset/AGENTS.md)): Publishable Docusaurus preset
   (`@tupynambalucas-dev/corporate-preset`) supporting multi-instance collections, external
   `collectionsRoot`, and Docusaurus v3 `locales-sync`.
-- [packages/theme](./packages/theme/README.md): Publishable Docusaurus theme
+- [packages/theme](./packages/theme/README.md) ([`AGENTS.md`](./packages/theme/AGENTS.md)): Publishable Docusaurus theme
   (`@tupynambalucas-dev/corporate-theme`) for public portals and isolated private Zero Trust docs.
-- [packages/studio-assets](./packages/studio-assets/package.json): Publishable brand tokens,
+- [packages/studio-assets](./packages/studio-assets/package.json) ([`AGENTS.md`](./packages/studio-assets/AGENTS.md)): Publishable brand tokens,
   logos, and visual assets (`@tupynambalucas-dev/studio-assets`).
-- [config](./config/package.json): Internal docs workspace configuration package
+- [config](./config/package.json) ([`AGENTS.md`](./config/AGENTS.md)): Internal docs workspace configuration package
   (`@tupynambalucas-dev/docs-config`).
 
 ## Per-Project Zero Trust Documentation Policy
