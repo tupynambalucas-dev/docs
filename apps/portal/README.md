@@ -1,20 +1,21 @@
-# @tupynambalucas-dev/corporate-portal
+# Core Documentation Portal (`@tupynambalucas-dev/corporate-portal`)
 
-Central Docusaurus documentation portal for tupynambalucas.dev. Built with Docusaurus v3 and Rspack, providing high-performance static site generation for technical documentation, community guides, and engineering releases.
-
----
-
-## Architecture & Content Ingestion
-
-This workspace acts purely as a presentation and compilation engine. All raw documentation, community guides, and blog articles are consumed dynamically from the sibling collections workspace (`knowledge-base/collections/namespaces/portal/content/`).
-
-- **[src/pages/](./src/pages/)**: Interactive landing pages, custom layouts, and MDX entrypoints.
-- **[scripts/](./scripts/)**: Scripts managing dev server execution and production build routines.
-- **[docusaurus.config.ts](./docusaurus.config.ts)**: Primary configuration module configuring presets, content instances, and webpack aliases.
+Central Docusaurus v3 documentation portal for `tupynambalucas.dev`, providing static site generation for technical documentation, community guides, and engineering releases at `https://docs.tupynambalucas.dev`.
 
 ---
 
-## AST Project Variables
+## 1. Architecture & Content Ingestion
+
+This workspace acts purely as a presentation and compilation engine. All raw documentation, community guides, and blog articles are consumed dynamically from `@tupynambalucas-dev/corporate-collections` (`collections/docs/docs-portal/`, `collections/docs/community-portal/`, and `collections/blogs/portal-blog/`).
+
+- [`src/pages/`](./src/pages/): Interactive landing pages, custom layouts, and MDX entrypoints.
+- [`scripts/`](./scripts/): Scripts managing dev server execution and production build routines.
+- [`docusaurus.config.ts`](./docusaurus.config.ts): Primary configuration module wiring presets, content instances, and aliases.
+- [`AGENTS.md`](./AGENTS.md): Package-scoped AI agent context router.
+
+---
+
+## 2. AST Project Variables
 
 This workspace utilizes the `remark-project-variables` plugin (injected by `@tupynambalucas-dev/corporate-preset`) to avoid hardcoded brand names.
 
@@ -24,54 +25,54 @@ This workspace utilizes the `remark-project-variables` plugin (injected by `@tup
 
 ---
 
-## Localization & L10n Integration
+## 3. Localization & L10n Integration
 
 Localization is managed through Crowdin:
 
-1. **Source Content**: Authored in English (`en`) inside `collections/namespaces/portal/content/`.
-2. **Translation Sync**: Translations are synced via the Crowdin GitHub App which opens PRs targeting the `collections/namespaces/portal/locales/` directory. The preset plugin then gracefully bridges these files into the local `i18n/` directory at build time.
-3. **CI/CD Workflow**: The GitHub Action builds documentation statelessly based on the git commit, decoupling the build process from the Crowdin API.
+1. **Source Content**: Authored in English (`en`) inside `collections/docs/` and `collections/blogs/`.
+2. **Translation Sync**: Translations are synced via Crowdin into `collections/locales/`. The preset plugin bridges these files into the transient local `i18n/` directory at build time.
+3. **CI/CD Workflow**: GitHub Actions builds documentation statelessly from the Git commit, decoupling builds from the Crowdin API.
 
 ---
 
-## Local Development
+## 4. Local Development
 
 Execute commands from the monorepo root using pnpm:
 
 ```bash
 # Start development server on port 3002 (English)
-pnpm kb:docusaurus:portal:dev
+pnpm portal:dev
 
 # Start development server in Brazilian Portuguese (pt-BR)
-pnpm kb:docusaurus:portal:dev:pt
+pnpm portal:dev:pt
 
 # Clear Docusaurus cache
-pnpm kb:docusaurus:portal:clear
+pnpm portal:clear
 ```
 
 ---
 
-## Build & Preview
+## 5. Build & Verification
 
 ```bash
 # Production static site compilation for all locales (en, pt-BR)
-pnpm kb:docusaurus:portal:build
+pnpm portal:build
 
 # Build and preview production output locally
-pnpm kb:docusaurus:portal:preview
+pnpm portal:preview
 
 # TypeScript type safety check
-pnpm kb:docusaurus:portal:typecheck
+pnpm portal:typecheck
 
 # ESLint quality checks
-pnpm kb:docusaurus:portal:lint
+pnpm portal:lint
 ```
 
 ---
 
-## Deployment
+## 6. Deployment
 
-The portal documentation is compiled and deployed via GitHub Actions:
+The portal documentation is compiled and deployed to Cloudflare Workers Static Assets via GitHub Actions:
 
-- **Workflow**: `.github/workflows/deploy-docs.yaml`
 - **Public Domain**: `https://docs.tupynambalucas.dev`
+- [Docs Root Documentation](../../README.md)
